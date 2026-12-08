@@ -1,0 +1,6 @@
+{
+  "name": "Sunlit Meadow & Forest Cabin",
+  "description": "A vibrant stylized 3D forest exploration world with lush painterly foliage, swaying grass, cascading cliff waterfall, and an interactive woodland cabin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

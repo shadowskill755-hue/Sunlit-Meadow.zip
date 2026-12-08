@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Forest Cabin - Fixed Glitches & Waterfall</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%; overflow:hidden; background:#0a0c10;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+  }
+  canvas { display:block; touch-action:none; }
+
+  #hud {
+    position:fixed; top:0; left:0; padding:12px 16px;
+    color:#dfe6f0; font-size:11px; line-height:1.7; letter-spacing:.06em;
+    pointer-events:none; text-shadow:0 1px 4px #000;
+    font-variant-numeric: tabular-nums; z-index:10;
+  }
+  #hud .k { color:#7fa8d8; }
+  #hud .v { color:#ffffff; font-weight:600; }
+  #hud .t { color:#9fd0ff; font-size:12px; letter-spacing:.16em; }
+
+  #topRight {
+    position:fixed; top:12px; right:12px; z-index:10;
+    display:flex; gap:8px; flex-direction:column; align-items:flex-end;
+  }
+  .btn {
+    padding:11px 16px; border-radius:11px;
+    background:rgba(18,28,44,.70); border:1px solid rgba(140,190,255,.35);
+    color:#cfe3ff; font:600 11px ui-monospace, monospace; letter-spacing:.12em;
+    cursor:pointer; backdrop-filter: blur(6px);
+    transition:background .15s, transform .1s;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    white-space:nowrap;
+  }
+  .btn:active { background:rgba(60,110,180,.55); transform:scale(.96); }
+  .btn.active { background:rgba(80,160,255,.55); border-color:rgba(180,220,255,.8); }
+
+  #flyBtn {
+    position:fixed; right:20px; bottom:130px; z-index:10;
+    width:72px; height:72px; border-radius:50%;
+    background:rgba(18,28,44,.72);
+    border:2px solid rgba(140,190,255,.40);
+    color:#cfe3ff; font:700 10px ui-monospace, monospace; letter-spacing:.10em;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer; backdrop-filter: blur(6px);
+    transition:background .12s, transform .1s, border-color .12s;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    user-select:none;
+  }
+  #flyBtn:active, #flyBtn.on {
+    background:rgba(80,160,255,.70);
+    border-color:rgba(200,235,255,.95);
+    transform:scale(.94);
+    box-shadow:0 0 24px rgba(100,180,255,.75);
+  }
+  #flyBtn .arrow { font-size:22px; line-height:1; margin-bottom:2px; }
+
+  #joy {
+    position:fixed; left:0; top:0; width:140px; height:140px;
+    margin-left:-70px; margin-top:-70px; border-radius:50%;
+    border:2px solid rgba(160,200,255,.30);
+    background:radial-gradient(circle, rgba(120,170,255,.13), rgba(120,170,255,.04));
+    pointer-events:none; opacity:0; transition:opacity .16s;
+    will-change: transform; z-index:5;
+  }
+  #joy.on { opacity:1; }
+  #knob {
+    position:absolute; left:50%; top:50%; width:58px; height:58px;
+    margin-left:-29px; margin-top:-29px; border-radius:50%;
+    background:rgba(190,220,255,.80);
+    box-shadow:0 0 20px rgba(120,180,255,.75), inset 0 -3px 8px rgba(0,0,0,.25);
+    will-change: transform;
+  }
+
+  #load {
+    position:fixed; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px;
+    background:#0a0c10; color:#7fa8d8; font-size:12px; letter-spacing:.22em;
+    z-index:20; transition:opacity .5s ease;
+  }
+  #bar { width:240px; height:3px; background:#151d29; border-radius:2px; overflow:hidden; }
+  #bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#2f6fb8,#7fd1ff); }
+  #load.gone { opacity:0; pointer-events:none; }
+
+  #handHud {
+    position:fixed; bottom:15%; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center;
+    opacity:0; transition:opacity .2s; pointer-events:none; z-index:15;
+  }
+  #handIcon {
+    width:40px; height:40px; background:rgba(255,255,255,0.9);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:#333; margin-bottom:8px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+  }
+  #handText {
+    color:#fff; font-size:11px; letter-spacing:.1em;
+    background:rgba(0,0,0,0.7); padding:4px 12px; border-radius:20px;
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div class="t">FOREST CABIN</div>
+  <div><span class="k">POS </span><span class="v" id="h-pos">0.0, 0.0 km</span></div>
+  <div><span class="k">ALT </span><span class="v" id="h-alt">0 m</span></div>
+  <div><span class="k">SPD </span><span class="v" id="h-spd">0 m/s</span></div>
+</div>
+
+<div id="topRight">
+  <button id="camBtn" class="btn">CAM · 1ST</button>
+  <button id="fpsBtn" class="btn active">FPS · 60</button>
+</div>
+
+<button id="flyBtn"><span class="arrow">▲</span>FLY</button>
+<div id="joy"><div id="knob"></div></div>
+
+<div id="handHud">
+  <div id="handIcon">🖐️</div>
+  <div id="handText">PRESS DOOR (F)</div>
+</div>
+
+<div id="load">
+  <div>BOOTING ENGINE</div>
+  <div id="bar"><i></i></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ==========================================================================
+   1. CONFIGURATION
+   ========================================================================== */
+const CHUNK_SIZE = 100;
+const CHUNK_SEGMENTS = 32;
+const VIEW_CHUNKS = 2;
+
+function hash2i(x, y) {
+  let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function smoothstep(e0, e1, x) {
+  let t = (x - e0) / (e1 - e0);
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return t * t * (3 - 2 * t);
+}
+
+function getHeight(x, z) {
+  let h = 20;
+  h += Math.sin(x * 0.005) * Math.cos(z * 0.005) * 30;
+  h += Math.sin(x * 0.02 + 1.5) * Math.cos(z * 0.02) * 5;
+  
+  if (x > 50 && x < 200 && z > -100 && z < 100) {
+    h += smoothstep(50, 150, x) * 80;
+  }
+
+  const riverCenter = Math.sin(x * 0.005) * 100 + 50;
+  const distToRiver = Math.abs(z - riverCenter);
+  if (distToRiver < 30) {
+    h -= smoothstep(30, 0, distToRiver) * 10;
+  }
+  
+  const cabinDist = Math.sqrt((x - -20)**2 + (z - -20)**2);
+  if (cabinDist < 30) h = 20; 
+
+  return h;
+}
+
+/* ==========================================================================
+   2. INITIALIZATION
+   ========================================================================== */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ 
+  canvas, 
+  antialias: true, 
+  powerPreference: 'high-performance' 
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbcd3e8);
+scene.fog = new THREE.FogExp2(0xbcd3e8, 0.008); 
+
+const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.5, 400);
+camera.rotation.order = 'YXZ';
+
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.0);
+scene.add(hemiLight);
+const sun = new THREE.DirectionalLight(0xfff2d8, 1.5);
+sun.position.set(50, 100, 50);
+scene.add(sun);
+
+/* ==========================================================================
+   3. CHUNK MANAGER (Stable Terrain)
+   ========================================================================== */
+const chunks = new Map();
+
+// --- Grass Texture (Generated via Canvas for Alpha Testing) ---
+function createGrassTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgba(0,0,0,0)';
+  ctx.fillRect(0, 0, 64, 64);
+  
+  ctx.beginPath();
+  ctx.moveTo(32, 64);
+  ctx.quadraticCurveTo(16, 32, 32, 0);
+  ctx.quadraticCurveTo(48, 32, 32, 64);
+  ctx.fillStyle = '#4caf50';
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+const grassTex = createGrassTexture();
+
+// --- Geometry ---
+const grassGeo = new THREE.PlaneGeometry(2, 2);
+grassGeo.translate(0, 1, 0);
+
+const trunkGeo = new THREE.CylinderGeometry(0.4, 0.6, 4, 5);
+trunkGeo.translate(0, 2, 0);
+const leavesGeo = new THREE.ConeGeometry(3, 8, 6);
+leavesGeo.translate(0, 7, 0);
+
+// --- Materials (CRITICAL FIXES) ---
+// 1. Grass: Opaque with alphaTest prevents black sorting glitches
+const grassMat = new THREE.MeshLambertMaterial({ 
+  map: grassTex, 
+  alphaTest: 0.5, 
+  side: THREE.DoubleSide,
+  transparent: false 
+});
+
+// 2. Trees: Standard opaque materials
+const treeLeafMat = new THREE.MeshLambertMaterial({ color: 0x228B22 });
+const treeTrunkMat = new THREE.MeshLambertMaterial({ color: 0x5C3A21 });
+
+const dummy = new THREE.Object3D();
+
+function buildChunk(cx, cz) {
+  const key = `${cx},${cz}`;
+  if (chunks.has(key)) return;
+
+  const group = new THREE.Group();
+  group.position.set(cx * CHUNK_SIZE, 0, cz * CHUNK_SIZE);
+  
+  // Terrain
+  const geo = new THREE.PlaneGeometry(CHUNK_SIZE, CHUNK_SIZE, CHUNK_SEGMENTS, CHUNK_SEGMENTS);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const colors = [];
+
+  for (let i = 0; i < pos.count; i++) {
+    const lx = pos.getX(i);
+    const lz = pos.getZ(i);
+    const wx = lx + cx * CHUNK_SIZE;
+    const wz = lz + cz * CHUNK_SIZE;
+    const y = getHeight(wx, wz);
+    pos.setY(i, y);
+
+    const hL = getHeight(wx - 1, wz);
+    const hR = getHeight(wx + 1, wz);
+    const slope = Math.abs(hL - hR);
+
+    if (slope > 1.5 || y > 80) {
+      colors.push(0.4, 0.4, 0.45);
+    } else {
+      const n = hash2i(wx * 10, wz * 10);
+      colors.push(0.2 + n * 0.1, 0.6 + n * 0.2, 0.2);
+    }
+  }
+  
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  const terrainMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  group.add(terrainMesh);
+
+  // Vegetation
+  const vegCount = 40;
+  const grassCount = 400;
+
+  const treeMesh = new THREE.InstancedMesh(leavesGeo, treeLeafMat, vegCount);
+  const trunkMesh = new THREE.InstancedMesh(trunkGeo, treeTrunkMat, vegCount);
+  const grassMesh = new THREE.InstancedMesh(grassGeo, grassMat, grassCount);
+  
+  treeMesh.count = 0;
+  trunkMesh.count = 0;
+  grassMesh.count = 0;
+
+  let tIdx = 0, gIdx = 0;
+
+  for (let i = 0; i < vegCount; i++) {
+    const rx = hash2i(cx * 100 + i, cz * 100 + i * 2);
+    const rz = hash2i(cx * 100 + i * 3, cz * 100 + i);
+    
+    const wx = cx * CHUNK_SIZE + rx * CHUNK_SIZE;
+    const wz = cz * CHUNK_SIZE + rz * CHUNK_SIZE;
+    const y = getHeight(wx, wz);
+    
+    const riverZ = Math.sin(wx * 0.005) * 100 + 50;
+    if (Math.abs(wz - riverZ) < 40) continue;
+    if (Math.abs(wx - -20) < 12 && Math.abs(wz - -20) < 12) continue;
+
+    dummy.position.set(wx - cx * CHUNK_SIZE, y, wz - cz * CHUNK_SIZE);
+    dummy.rotation.y = hash2i(i, cx) * Math.PI * 2;
+    const s = 0.6 + hash2i(i, cz) * 0.8;
+    dummy.scale.set(s, s, s);
+    dummy.updateMatrix();
+    treeMesh.setMatrixAt(tIdx, dummy.matrix);
+    trunkMesh.setMatrixAt(tIdx, dummy.matrix);
+    tIdx++;
+  }
+
+  for (let i = 0; i < grassCount; i++) {
+    const rx = hash2i(cx * 200 + i, cz * 300 + i);
+    const rz = hash2i(cx * 400 + i, cz * 500 + i);
+    
+    const wx = cx * CHUNK_SIZE + rx * CHUNK_SIZE;
+    const wz = cz * CHUNK_SIZE + rz * CHUNK_SIZE;
+    const y = getHeight(wx, wz);
+    
+    const riverZ = Math.sin(wx * 0.005) * 100 + 50;
+    if (Math.abs(wz - riverZ) < 35) continue;
+    if (Math.abs(wx - -20) < 6 && Math.abs(wz - -20) < 6) continue;
+
+    dummy.position.set(wx - cx * CHUNK_SIZE, y, wz - cz * CHUNK_SIZE);
+    dummy.rotation.y = hash2i(i, cx) * Math.PI * 2;
+    dummy.scale.set(0.5 + hash2i(i, cx)*0.5, 0.5 + hash2i(i, cz)*0.5, 1);
+    dummy.updateMatrix();
+    grassMesh.setMatrixAt(gIdx, dummy.matrix);
+    gIdx++;
+  }
+
+  treeMesh.count = tIdx;
+  trunkMesh.count = tIdx;
+  grassMesh.count = gIdx;
+
+  treeMesh.instanceMatrix.needsUpdate = true;
+  trunkMesh.instanceMatrix.needsUpdate = true;
+  grassMesh.instanceMatrix.needsUpdate = true;
+
+  group.add(treeMesh);
+  group.add(trunkMesh);
+  group.add(grassMesh);
+
+  scene.add(group);
+  chunks.set(key, group);
+}
+
+function unloadChunk(cx, cz) {
+  const key = `${cx},${cz}`;
+  if (chunks.has(key)) {
+    const group = chunks.get(key);
+    scene.remove(group);
+    group.traverse(child => {
+      if (child.isMesh && child.geometry) child.geometry.dispose();
+    });
+    chunks.delete(key);
+  }
+}
+
+function updateChunks(playerX, playerZ) {
+  const pcx = Math.round(playerX / CHUNK_SIZE);
+  const pcz = Math.round(playerZ / CHUNK_SIZE);
+
+  for (let x = pcx - VIEW_CHUNKS; x <= pcx + VIEW_CHUNKS; x++) {
+    for (let z = pcz - VIEW_CHUNKS; z <= pcz + VIEW_CHUNKS; z++) {
+      buildChunk(x, z);
+    }
+  }
+
+  for (const [key, group] of chunks) {
+    const [cx, cz] = key.split(',').map(Number);
+    if (Math.abs(cx - pcx) > VIEW_CHUNKS + 1 || Math.abs(cz - pcz) > VIEW_CHUNKS + 1) {
+      unloadChunk(cx, cz);
+    }
+  }
+}
+
+/* ==========================================================================
+   4. WATERFALL & PARTICLES (Fixed)
+   ========================================================================== */
+const waterGroup = new THREE.Group();
+scene.add(waterGroup);
+
+const wfX = 120;
+const wfZ = getRiverCenter(wfX);
+const wfTopY = getHeight(wfX, wfZ) + 80;
+const wfBottomY = getHeight(wfX, wfZ) + 2;
+
+// 1. Main Waterfall Plane (with Shader)
+const waterfallGeo = new THREE.PlaneGeometry(40, 80, 4, 20);
+const waterfallMat = new THREE.ShaderMaterial({
+  transparent: true,
+  uniforms: {
+    uTime: { value: 0 },
+    uColor1: { value: new THREE.Color(0x00aaff) },
+    uColor2: { value: new THREE.Color(0xaaffff) },
+    uFoam: { value: new THREE.Color(0xffffff) }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime;
+    uniform vec3 uColor1;
+    uniform vec3 uColor2;
+    uniform vec3 uFoam;
+    varying vec2 vUv;
+    void main() {
+      // Flow lines
+      float noise = sin(vUv.y * 30.0 - uTime * 10.0 + sin(vUv.x * 15.0)) * 0.5 + 0.5;
+      
+      // Mix deep water and surface
+      vec3 baseColor = mix(uColor1, uColor2, noise);
+      
+      // Foam at edges
+      float edge = smoothstep(0.4, 0.45, abs(vUv.x - 0.5) * 2.0);
+      baseColor = mix(baseColor, uFoam, edge);
+      
+      // Hard cartoon bands
+      float bands = floor(noise * 4.0) / 4.0;
+      baseColor = mix(baseColor, uFoam, step(0.8, bands));
+
+      gl_FragColor = vec4(baseColor, 0.9);
+    }
+  `
+});
+const waterfallMesh = new THREE.Mesh(waterfallGeo, waterfallMat);
+waterfallMesh.position.set(wfX, wfTopY - 40, wfZ);
+waterfallMesh.rotation.y = -Math.PI / 2;
+waterGroup.add(waterfallMesh);
+
+// 2. Mist Particles (Spray at the bottom)
+const mistCount = 200;
+const mistGeo = new THREE.BufferGeometry();
+const mistPos = new Float32Array(mistCount * 3);
+const mistData = [];
+
+for (let i = 0; i < mistCount; i++) {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.random() * 25;
+  mistPos[i*3] = wfX + Math.cos(angle) * radius;
+  mistPos[i*3+1] = wfBottomY + Math.random() * 20;
+  mistPos[i*3+2] = wfZ + Math.sin(angle) * radius;
+  
+  mistData.push({
+    vx: (Math.random() - 0.5) * 2,
+    vy: 2 + Math.random() * 3,
+    vz: (Math.random() - 0.5) * 2,
+    life: Math.random() * 2
+  });
+}
+mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+
+const mistMat = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 3,
+  transparent: true,
+  opacity: 0.4,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+});
+const mistMesh = new THREE.Points(mistGeo, mistMat);
+waterGroup.add(mistMesh);
+
+// 3. River Surface
+const riverGeo = new THREE.PlaneGeometry(60, 400, 4, 20);
+riverGeo.rotateX(-Math.PI / 2);
+const river = new THREE.Mesh(riverGeo, new THREE.MeshLambertMaterial({
+  color: 0x00aaff,
+  transparent: true,
+  opacity: 0.7
+}));
+river.position.set(wfX, wfBottomY - 1, wfZ + 200);
+waterGroup.add(river);
+
+/* ==========================================================================
+   5. THE CABIN
+   ========================================================================== */
+const cabinGroup = new THREE.Group();
+scene.add(cabinGroup);
+
+const cabinX = -20;
+const cabinZ = -20;
+const cabinY = getHeight(cabinX, cabinZ);
+cabinGroup.position.set(cabinX, cabinY, cabinZ);
+
+const woodMat = new THREE.MeshLambertMaterial({ color: 0x8B5A2B, side: THREE.DoubleSide });
+const darkWoodMat = new THREE.MeshLambertMaterial({ color: 0x5C3A21, side: THREE.DoubleSide });
+
+const floor = new THREE.Mesh(new THREE.BoxGeometry(10, 0.5, 10), new THREE.MeshLambertMaterial({ color: 0xA0522D }));
+floor.position.y = 0.25;
+cabinGroup.add(floor);
+
+const wallH = 4;
+const wallT = 0.2;
+
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(10, wallH, wallT), woodMat)).position.set(0, wallH/2, -5);
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, 10), woodMat)).position.set(-5, wallH/2, 0);
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, 10), woodMat)).position.set(5, wallH/2, 0);
+
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(3.5, wallH, wallT), woodMat)).position.set(-3.25, wallH/2, 5);
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(3.5, wallH, wallT), woodMat)).position.set(3.25, wallH/2, 5);
+cabinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(3, 1, wallT), woodMat)).position.set(0, wallH - 0.5, 5);
+
+const roof = new THREE.Mesh(new THREE.ConeGeometry(8, 3, 4), darkWoodMat);
+roof.position.y = wallH + 1.5;
+roof.rotation.y = Math.PI / 4;
+cabinGroup.add(roof);
+
+const cabinLight = new THREE.PointLight(0xffaa00, 1.5, 20);
+cabinLight.position.set(0, 3, 0);
+cabinGroup.add(cabinLight);
+
+const doorPivot = new THREE.Group();
+doorPivot.position.set(-1.5, 0, 5); 
+cabinGroup.add(doorPivot);
+
+const doorGeo = new THREE.BoxGeometry(3, 3.5, 0.1);
+doorGeo.translate(1.5, 1.75, 0);
+const doorMesh = new THREE.Mesh(doorGeo, new THREE.MeshLambertMaterial({ color: 0xD2691E }));
+doorPivot.add(doorMesh);
+
+const handle = new THREE.Mesh(new THREE.SphereGeometry(0.1), new THREE.MeshLambertMaterial({ color: 0xFFD700 }));
+handle.position.set(2.7, 1.7, 0.1);
+doorPivot.add(handle);
+
+let isDoorOpen = false;
+let doorAngle = 0;
+
+/* ==========================================================================
+   6. PLAYER & CONTROLS
+   ========================================================================== */
+const player = new THREE.Group();
+scene.add(player);
+
+const playerHeight = 1.7;
+const spawnX = cabinX;
+const spawnZ = cabinZ + 2;
+player.position.set(spawnX, getHeight(spawnX, spawnZ) + playerHeight, spawnZ);
+
+let yaw = Math.PI;
+let pitch = 0;
+let firstPerson = true;
+
+const keys = {};
+let flyHeld = false;
+
+let joyId = null;
+let joyOriginX = 0, joyOriginY = 0;
+let joyVX = 0, joyVY = 0;
+const JOY_RADIUS = 60;
+let lookId = null, lastLookX = 0, lastLookY = 0;
+
+const joyEl = document.getElementById('joy');
+const knobEl = document.getElementById('knob');
+const camBtn = document.getElementById('camBtn');
+const flyBtn = document.getElementById('flyBtn');
+const handHud = document.getElementById('handHud');
+
+camBtn.addEventListener('click', () => {
+  firstPerson = !firstPerson;
+  camBtn.textContent = firstPerson ? 'CAM · 1ST' : 'CAM · 3RD';
+});
+
+flyBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); flyHeld = true; flyBtn.classList.add('on'); });
+flyBtn.addEventListener('pointerup', () => { flyHeld = false; flyBtn.classList.remove('on'); });
+flyBtn.addEventListener('pointercancel', () => { flyHeld = false; flyBtn.classList.remove('on'); });
+
+addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'KeyF') toggleDoor();
+});
+addEventListener('keyup', (e) => keys[e.code] = false);
+
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  const leftHalf = e.clientX < innerWidth * 0.5;
+  const isTouch = e.pointerType === 'touch';
+
+  if (isTouch && leftHalf && joyId === null) {
+    joyId = e.pointerId;
+    joyOriginX = e.clientX; joyOriginY = e.clientY;
+    joyEl.style.left = e.clientX + 'px'; joyEl.style.top = e.clientY + 'px';
+    joyEl.classList.add('on');
+    knobEl.style.transform = 'translate(0px,0px)';
+    joyVX = joyVY = 0;
+  } else if (lookId === null) {
+    lookId = e.pointerId; lastLookX = e.clientX; lastLookY = e.clientY;
+    if (!isTouch && document.pointerLockElement !== canvas) canvas.requestPointerLock();
+  }
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerId === joyId) {
+    let dx = e.clientX - joyOriginX;
+    let dy = e.clientY - joyOriginY;
+    const len = Math.hypot(dx, dy);
+    if (len > JOY_RADIUS) { dx = dx / len * JOY_RADIUS; dy = dy / len * JOY_RADIUS; }
+    knobEl.style.transform = `translate(${dx}px,${dy}px)`;
+    joyVX = dx / JOY_RADIUS; 
+    joyVY = -dy / JOY_RADIUS;
+    return;
+  }
+
+  if (e.pointerId !== lookId) return;
+  let dx, dy;
+  if (document.pointerLockElement === canvas) {
+    dx = e.movementX || 0; dy = e.movementY || 0;
+  } else {
+    dx = e.clientX - lastLookX; dy = e.clientY - lastLookY;
+    lastLookX = e.clientX; lastLookY = e.clientY;
+  }
+  const sens = (e.pointerType === 'touch') ? 0.005 : 0.002;
+  yaw -= dx * sens;
+  pitch -= dy * sens;
+  pitch = Math.max(-1.5, Math.min(1.5, pitch));
+});
+
+function endPointer(e) {
+  if (e.pointerId === joyId) {
+    joyId = null; joyVX = joyVY = 0;
+    joyEl.classList.remove('on');
+    knobEl.style.transform = 'translate(0px,0px)';
+  }
+  if (e.pointerId === lookId) lookId = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+
+function toggleDoor() {
+  const doorWorldPos = new THREE.Vector3(-1.5, 0, 5).applyMatrix4(cabinGroup.matrixWorld);
+  if (player.position.distanceTo(doorWorldPos) < 6) {
+    isDoorOpen = !isDoorOpen;
+  }
+}
+
+/* ==========================================================================
+   7. MAIN LOOP
+   ========================================================================== */
+const clock = new THREE.Clock();
+let lastChunkX = -999, lastChunkZ = -999;
+const uTime = { value: 0 };
+
+function getRiverCenter(x) {
+  return Math.sin(x * 0.005) * 100 + 50;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const dt = Math.min(clock.getDelta(), 0.1);
+  uTime.value += dt;
+
+  // Waterfall Shader
+  waterfallMat.uniforms.uTime.value = uTime.value;
+
+  // Mist Particles
+  const mPos = mistGeo.attributes.position.array;
+  for (let i = 0; i < mistCount; i++) {
+    const data = mistData[i];
+    data.life += dt;
+    
+    mPos[i*3] += data.vx * dt;
+    mPos[i*3+1] += data.vy * dt;
+    mPos[i*3+2] += data.vz * dt;
+
+    // Reset when dead
+    if (data.life > 2.0) {
+      data.life = 0;
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.random() * 25;
+      mPos[i*3] = wfX + Math.cos(angle) * radius;
+      mPos[i*3+1] = wfBottomY + Math.random() * 10;
+      mPos[i*3+2] = wfZ + Math.sin(angle) * radius;
+    }
+  }
+  mistGeo.attributes.position.needsUpdate = true;
+
+  // Door
+  const targetAngle = isDoorOpen ? -Math.PI / 2 : 0;
+  doorAngle += (targetAngle - doorAngle) * 10 * dt;
+  doorPivot.rotation.y = doorAngle;
+
+  // Movement
+  let mf = joyVY;
+  let ms = joyVX;
+  if (keys['KeyW']) mf += 1;
+  if (keys['KeyS']) mf -= 1;
+  if (keys['KeyD']) ms += 1;
+  if (keys['KeyA']) ms -= 1;
+
+  let mag = Math.hypot(mf, ms);
+  if (mag > 1) { mf /= mag; ms /= mag; mag = 1; }
+
+  const speed = 15;
+  const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+  const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const move = new THREE.Vector3().addScaledVector(fwd, mf).addScaledVector(right, ms);
+
+  if (mag > 0.01) {
+    move.normalize();
+    player.position.x += move.x * speed * mag * dt;
+    player.position.z += move.z * speed * mag * dt;
+  }
+
+  const groundY = getHeight(player.position.x, player.position.z) + playerHeight;
+  if (flyHeld) {
+    player.position.y += 20 * dt;
+  } else {
+    if (player.position.y > groundY) {
+      player.position.y -= 30 * dt; 
+    } else {
+      player.position.y = groundY;
+    }
+  }
+
+  camera.position.copy(player.position);
+  camera.rotation.set(pitch, yaw, 0);
+
+  const pcx = Math.round(player.position.x / CHUNK_SIZE);
+  const pcz = Math.round(player.position.z / CHUNK_SIZE);
+  if (pcx !== lastChunkX || pcz !== lastChunkZ) {
+    updateChunks(player.position.x, player.position.z);
+    lastChunkX = pcx;
+    lastChunkZ = pcz;
+  }
+
+  const doorWorldPos = new THREE.Vector3(-1.5, 0, 5).applyMatrix4(cabinGroup.matrixWorld);
+  if (player.position.distanceTo(doorWorldPos) < 6) {
+    handHud.style.opacity = 1;
+  } else {
+    handHud.style.opacity = 0;
+  }
+
+  document.getElementById('h-pos').textContent = player.position.x.toFixed(1) + ', ' + player.position.z.toFixed(1);
+  document.getElementById('h-alt').textContent = player.position.y.toFixed(1) + ' m';
+  document.getElementById('h-spd').textContent = Math.round(speed * mag) + ' m/s';
+
+  renderer.render(scene, camera);
+}
+
+document.getElementById('load').classList.add('gone');
+updateChunks(player.position.x, player.position.z);
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
