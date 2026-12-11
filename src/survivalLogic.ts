@@ -428,3 +428,77 @@ export function stepFlashlightBattery(
     depletedNow: next <= 0,
   };
 }
+
+export interface AabbCollider {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+  minY?: number;
+  maxY?: number;
+}
+
+/**
+ * Resolves swept 2D movement across sub-steps <= 0.2m so sprinting players
+ * cannot tunnel through thin built walls or protective force fields.
+ */
+export function resolveSweptBoxCollisions(
+  startX: number,
+  startZ: number,
+  endX: number,
+  endZ: number,
+  playerRad: number,
+  colliders: readonly AabbCollider[],
+  playerY = 0
+): { x: number; z: number; blocked: boolean } {
+  const dx = endX - startX;
+  const dz = endZ - startZ;
+  const dist = Math.hypot(dx, dz);
+  const steps = Math.max(1, Math.ceil(dist / 0.18));
+  let x = startX;
+  let z = startZ;
+  let blocked = false;
+  const stepX = dx / steps;
+  const stepZ = dz / steps;
+
+  for (let s = 0; s < steps; s++) {
+    x += stepX;
+    z += stepZ;
+    for (let pass = 0; pass < 2; pass++) {
+      for (const c of colliders) {
+        if (typeof c.minY === 'number' && typeof c.maxY === 'number') {
+          if (playerY + 1.65 <= c.minY || playerY >= c.maxY - 0.1) continue;
+        }
+        const res = resolveBoxObstacle(x, z, playerRad, c.minX, c.maxX, c.minZ, c.maxZ);
+        if (res.hit) {
+          blocked = true;
+          x = res.x;
+          z = res.z;
+        }
+      }
+    }
+  }
+  return { x, z, blocked };
+}
+
+/**
+ * Returns X-axis pitch angle (radians) for a gabled A-frame roof panel so
+ * the outer edges slope DOWN and the central ridge slopes UP.
+ */
+export function getGableRoofPanelTilt(panelSide: 'back' | 'front'): number {
+  return panelSide === 'back' ? -0.36 : 0.36;
+}
+
+/**
+ * Converts pointer delta (dx, dy) from radial pizza wheel center to slice index (0..count-1)
+ * starting from 12 o'clock (-Y) going clockwise, or -1 if within center deadzone.
+ */
+export function pickRadialWheelSlice(dx: number, dy: number, count: number, deadzonePx = 24): number {
+  if (count <= 0) return -1;
+  const r = Math.hypot(dx, dy);
+  if (r < deadzonePx) return -1;
+  let angle = Math.atan2(dx, -dy);
+  if (angle < 0) angle += Math.PI * 2;
+  return Math.floor((angle / (Math.PI * 2)) * count) % count;
+}
+

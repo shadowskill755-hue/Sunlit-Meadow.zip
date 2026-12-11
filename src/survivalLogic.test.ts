@@ -11,6 +11,9 @@ import {
   stepFloodWaterLevel,
   computeFoliageWindGain,
   stepFlashlightBattery,
+  resolveSweptBoxCollisions,
+  getGableRoofPanelTilt,
+  pickRadialWheelSlice,
 } from './survivalLogic';
 
 test('defines at least 20 distinct collectible materials across categories', () => {
@@ -105,3 +108,26 @@ test('flashlight drains battery only when on and switches off at 0%', () => {
   assert.equal(dead.battery, 0);
   assert.equal(dead.depletedNow, true);
 });
+
+test('swept wall collision blocks fast sprint from tunneling through a thin wall', () => {
+  const thinWall = [{ minX: -2, maxX: 2, minZ: -0.32, maxZ: 0.32 }];
+  // Try sprinting from z = 0.85 to z = -1.1 in a single high-speed step
+  const res = resolveSweptBoxCollisions(0, 0.85, 0, -1.1, 0.45, thinWall);
+  assert.equal(res.blocked, true);
+  assert.ok(res.z >= 0.76, `expected player stopped on +Z side >= 0.76, got ${res.z}`);
+});
+
+test('gabled A-frame roof panel tilts raise the center peak and lower outer eaves', () => {
+  // For z < 0 panel, negative X rotation lifts +Z (center ridge) and lowers -Z (outer eave)
+  assert.ok(getGableRoofPanelTilt('back') < 0);
+  assert.ok(getGableRoofPanelTilt('front') > 0);
+});
+
+test('radial pizza wheel slice selector maps center deadzone and clockwise slices accurately', () => {
+  assert.equal(pickRadialWheelSlice(5, -5, 6, 24), -1);
+  assert.equal(pickRadialWheelSlice(0, -80, 6, 24), 0); // top (12 o'clock)
+  assert.equal(pickRadialWheelSlice(80, 0, 6, 24), 1);  // ~3 o'clock -> slice 1
+  assert.equal(pickRadialWheelSlice(0, 80, 6, 24), 3);  // bottom (6 o'clock) -> slice 3
+  assert.equal(pickRadialWheelSlice(-80, 0, 6, 24), 4); // ~9 o'clock -> slice 4
+});
+

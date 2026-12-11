@@ -38,8 +38,8 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: #163322;
-        color: #f4ffe8;
+        background: #1a1f26;
+        color: #f8fafc;
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
         user-select: none;
         -webkit-user-select: none;
@@ -53,6 +53,11 @@
         background: none;
         cursor: pointer;
         touch-action: manipulation;
+      }
+
+      input {
+        font: inherit;
+        color: inherit;
       }
 
       #viewport {
@@ -87,13 +92,13 @@
         position: fixed;
         left: 0;
         top: 0;
-        width: 128px;
-        height: 128px;
-        margin-left: -64px;
-        margin-top: -64px;
+        width: 124px;
+        height: 124px;
+        margin-left: -62px;
+        margin-top: -62px;
         border-radius: 50%;
-        border: 2px solid rgba(229, 255, 173, 0.45);
-        background: rgba(18, 36, 23, 0.35);
+        border: 2px solid rgba(226, 232, 240, 0.5);
+        background: rgba(30, 36, 44, 0.42);
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.15s ease;
@@ -104,13 +109,13 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 48px;
-        height: 48px;
-        margin-left: -24px;
-        margin-top: -24px;
+        width: 46px;
+        height: 46px;
+        margin-left: -23px;
+        margin-top: -23px;
         border-radius: 50%;
-        background: rgba(232, 255, 173, 0.9);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        background: rgba(248, 250, 252, 0.92);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
       }
 
       /* Title Overlay */
@@ -132,28 +137,83 @@
       }
 
       .title-card {
-        max-width: 440px;
+        max-width: 450px;
         pointer-events: auto;
-        background: rgba(15, 36, 25, 0.86);
-        border: 1px solid rgba(168, 238, 84, 0.3);
+        background: rgba(28, 34, 42, 0.88);
+        border: 1px solid rgba(226, 232, 240, 0.28);
         border-radius: 16px;
         padding: 22px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       }
 
       .title-emblem {
         width: 100%;
         max-width: 310px;
         height: auto;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         display: block;
       }
 
       .title-desc {
-        font-size: 14px;
-        line-height: 1.55;
-        color: #d9ecc7;
-        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.52;
+        color: #cbd5e1;
+        margin-bottom: 16px;
+      }
+
+      .mp-box {
+        background: rgba(19, 24, 30, 0.78);
+        border: 1px solid rgba(226, 232, 240, 0.2);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .mp-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .mp-input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #28303b;
+        border: 1px solid rgba(226, 232, 240, 0.25);
+        color: #f8fafc;
+        font-size: 12px;
+        font-weight: 600;
+        outline: none;
+      }
+      .mp-input:focus {
+        border-color: #f8fafc;
+      }
+
+      .mp-mode-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .mp-tab-btn {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #28303b;
+        border: 1px solid rgba(226, 232, 240, 0.2);
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background 0.14s ease, color 0.14s ease;
+      }
+      .mp-tab-btn.active {
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
 
       .btn-primary {
@@ -163,18 +223,18 @@
         gap: 10px;
         padding: 12px 24px;
         border-radius: 12px;
-        background: #76d824;
-        color: #0e2212;
+        background: #f8fafc;
+        color: #181d24;
         font-family: "Outfit", system-ui, sans-serif;
-        font-weight: 700;
-        font-size: 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        font-weight: 800;
+        font-size: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         transition: background 0.15s ease, transform 0.1s ease;
         white-space: nowrap;
       }
 
       .btn-primary:hover {
-        background: #8be836;
+        background: #e2e8f0;
       }
 
       .btn-primary:active {
@@ -183,17 +243,18 @@
 
       .control-hint {
         align-self: center;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 500;
-        color: #f4ffe4;
-        background: rgba(14, 32, 21, 0.8);
-        padding: 8px 16px;
+        color: #e2e8f0;
+        background: rgba(28, 34, 42, 0.84);
+        border: 1px solid rgba(226, 232, 240, 0.2);
+        padding: 7px 14px;
         border-radius: 8px;
         letter-spacing: 0.02em;
         text-align: center;
       }
 
-      /* Playing HUD */
+      /* Playing HUD — Minimal Slate Gray & Crisp White */
       #hudOverlay {
         position: fixed;
         inset: 0;
@@ -201,47 +262,114 @@
         pointer-events: none;
       }
 
-      .hud-telemetry {
+      .hud-mini {
         position: fixed;
         top: 12px;
         left: 12px;
-        background: rgba(16, 36, 24, 0.82);
-        border: 1px solid rgba(164, 235, 82, 0.25);
-        border-radius: 12px;
-        padding: 10px 14px;
-        color: #eef9df;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        background: rgba(34, 40, 49, 0.78);
+        border: 1px solid rgba(226, 232, 240, 0.28);
+        border-radius: 10px;
+        padding: 7px 11px;
+        color: #f8fafc;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 156px;
       }
 
-      .hud-zone {
+      .hud-mini-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #f8fafc;
+        white-space: nowrap;
+      }
+
+      .hud-mini-meta {
         display: flex;
         align-items: center;
         gap: 6px;
-        font-family: "Outfit", system-ui, sans-serif;
+        font-size: 10px;
+        color: #cbd5e1;
+        white-space: nowrap;
+      }
+
+      .hud-hp-line {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .hud-hp-track {
+        flex: 1;
+        min-width: 82px;
+        height: 6px;
+        background: rgba(15, 19, 24, 0.86);
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(226, 232, 240, 0.16);
+      }
+
+      .hud-hp-fill {
+        height: 100%;
+        width: 100%;
+        background: #4ade80;
+        transition: width 0.15s ease, background 0.15s ease;
+      }
+
+      /* Vehicle-Only Bottom Dashboard */
+      #vehicleHudStrip {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        background: rgba(34, 40, 49, 0.88);
+        border: 1px solid rgba(226, 232, 240, 0.34);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        pointer-events: auto;
+        z-index: 22;
+        color: #f8fafc;
+        white-space: nowrap;
+      }
+
+      .veh-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 78px;
+      }
+      .veh-lbl {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #cbd5e1;
+      }
+      .veh-val {
         font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        color: #a8f04e;
-        margin-bottom: 4px;
-      }
-
-      .hud-grid {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 10px;
-        row-gap: 2px;
-        font-size: 11px;
-        line-height: 1.5;
-      }
-
-      .hud-key {
-        color: #8ac478;
-      }
-
-      .hud-val {
+        font-weight: 800;
         color: #ffffff;
-        font-weight: 700;
+      }
+      .hud-fuel-track {
+        width: 86px;
+        height: 6px;
+        background: rgba(15, 19, 24, 0.88);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .hud-fuel-fill {
+        height: 100%;
+        width: 65%;
+        background: #f59e0b;
+        transition: width 0.15s ease, background 0.15s ease;
       }
 
       .hud-actions {
@@ -251,13 +379,13 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: 8px;
+        gap: 6px;
         pointer-events: auto;
-        max-width: 260px;
+        max-width: 280px;
       }
 
       @media (min-width: 768px) {
-        .hud-telemetry {
+        .hud-mini {
           top: 16px;
           left: 16px;
         }
@@ -268,36 +396,36 @@
         }
       }
 
-
       .hud-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        padding: 8px 12px;
-        min-height: 40px;
-        border-radius: 12px;
-        background: rgba(16, 36, 24, 0.84);
-        border: 1px solid rgba(164, 235, 82, 0.3);
+        padding: 7px 11px;
+        min-height: 38px;
+        border-radius: 10px;
+        background: rgba(34, 40, 49, 0.82);
+        border: 1px solid rgba(226, 232, 240, 0.28);
         font-size: 12px;
         font-weight: 600;
-        color: #eef9df;
+        color: #f8fafc;
         white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
         transition: background 0.15s ease;
       }
 
       .hud-btn:hover {
-        background: #193825;
+        background: rgba(54, 62, 74, 0.94);
       }
 
       .hud-btn.active {
-        background: #64c924;
-        border-color: #d2ff8e;
-        color: #0c2010;
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
 
       .hud-icon-btn {
-        width: 40px;
+        width: 38px;
         padding: 0;
       }
 
@@ -318,19 +446,19 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 9px 16px;
+        padding: 8px 15px;
         border-radius: 10px;
-        background: rgba(17, 38, 25, 0.92);
-        border: 1px solid rgba(168, 240, 78, 0.55);
-        font-size: 13px;
-        font-weight: 600;
-        color: #f4ffe8;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+        background: rgba(34, 40, 49, 0.92);
+        border: 1px solid rgba(226, 232, 240, 0.48);
+        font-size: 12px;
+        font-weight: 700;
+        color: #f8fafc;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
         white-space: nowrap;
       }
 
       .door-btn:hover {
-        background: #1c3d28;
+        background: #363f4d;
       }
 
       /* Crosshair & Damage Vignette */
@@ -348,8 +476,8 @@
       #crosshair::after {
         content: "";
         position: absolute;
-        background: rgba(244, 255, 224, 0.85);
-        box-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+        background: rgba(248, 250, 252, 0.9);
+        box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
       }
       #crosshair::before {
         left: 10px;
@@ -367,6 +495,16 @@
       #crosshair.hit::after {
         background: #ff4757;
       }
+      #crosshair.ads::before {
+        top: 6px;
+        height: 10px;
+        background: #ff4757;
+      }
+      #crosshair.ads::after {
+        left: 6px;
+        width: 10px;
+        background: #ff4757;
+      }
 
       #damageFlash {
         position: fixed;
@@ -378,128 +516,152 @@
         transition: opacity 0.16s ease;
       }
 
-      /* Survival Stats Bar inside Telemetry */
-      .hud-clock-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 11px;
-        color: #d4f2b8;
-        margin-bottom: 6px;
-        padding-bottom: 5px;
-        border-bottom: 1px solid rgba(164, 235, 82, 0.16);
-      }
-      .hud-inline-stat {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        white-space: nowrap;
-      }
-      .hud-hp-wrap {
-        margin-top: 6px;
-        padding-top: 6px;
-        border-top: 1px solid rgba(164, 235, 82, 0.18);
-      }
-      .hud-bar-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 11px;
-        margin-top: 3px;
-      }
-      .hud-hp-track {
-        width: 146px;
-        height: 7px;
-        background: rgba(8, 18, 12, 0.85);
-        border-radius: 4px;
-        overflow: hidden;
-        margin-top: 3px;
-      }
-      .hud-hp-fill {
-        height: 100%;
-        width: 100%;
-        background: #5ce03c;
-        transition: width 0.15s ease, background 0.15s ease;
-      }
-      .hud-fuel-fill {
-        height: 100%;
-        width: 100%;
-        background: #f59e0b;
-        transition: width 0.15s ease, background 0.15s ease;
-      }
-      .hud-res-row {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: 10px;
-        row-gap: 4px;
-        margin-top: 7px;
-        font-size: 11px;
-        color: #cfe8b8;
-      }
-      .hud-res-row b {
-        color: #ffffff;
-      }
-
-      /* Weapon & Build Hotbar */
-      #hotbarWrap {
+      /* Compact Bottom Weapon Trigger + Active Badge */
+      #weaponDock {
         position: fixed;
         bottom: 14px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
         align-items: center;
-        gap: 5px;
-        padding: 6px 8px;
-        border-radius: 12px;
-        background: rgba(14, 32, 21, 0.9);
-        border: 1px solid rgba(164, 235, 82, 0.3);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-        pointer-events: auto;
-        z-index: 21;
-        max-width: calc(100vw - 24px);
-        overflow-x: auto;
+        gap: 8px;
+        pointer-events: none;
+        z-index: 23;
       }
-      .slot-btn {
+
+      #weaponWheelBtn {
+        pointer-events: auto;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(34, 40, 49, 0.9);
+        border: 2px solid rgba(248, 250, 252, 0.72);
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        transition: transform 0.12s ease, background 0.14s ease;
+      }
+      #weaponWheelBtn:active {
+        transform: scale(0.93);
+      }
+      #weaponWheelBtn.open {
+        background: #f8fafc;
+        color: #181d24;
+      }
+
+      #ammoBadge {
+        pointer-events: auto;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: rgba(34, 40, 49, 0.88);
+        border: 1px solid rgba(226, 232, 240, 0.3);
+        font-size: 11px;
+        font-weight: 700;
+        color: #fde68a;
+        white-space: nowrap;
+      }
+
+      /* Free Fire-style Radial Pizza Wheels (Weapon & Emotes) */
+      .radial-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 36;
         display: flex;
         align-items: center;
-        gap: 5px;
-        padding: 6px 9px;
-        border-radius: 8px;
-        background: rgba(24, 52, 35, 0.78);
-        border: 1px solid rgba(164, 235, 82, 0.22);
-        font-size: 12px;
-        font-weight: 600;
-        color: #dcf2c6;
-        white-space: nowrap;
+        justify-content: center;
+        background: rgba(15, 19, 24, 0.36);
+        pointer-events: auto;
       }
-      .slot-btn.active {
-        background: #6ad128;
-        border-color: #d6ff98;
-        color: #0d2110;
+
+      .pizza-wheel {
+        position: relative;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
       }
-      .slot-btn.locked {
-        opacity: 0.45;
+
+      .pizza-wheel > svg,
+      .pizza-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.55));
       }
-      .slot-key {
+
+      .pizza-wedge {
+        cursor: pointer;
+        transition: fill 0.12s ease, fill-opacity 0.12s ease;
+      }
+      .pizza-wedge:hover {
+        fill-opacity: 1;
+        filter: brightness(1.18);
+      }
+
+      .pizza-slice-label {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        pointer-events: auto;
+        background: transparent;
+        border: 0;
+        padding: 4px;
+        min-width: 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #f8fafc;
         font-size: 10px;
-        opacity: 0.78;
+        font-weight: 800;
+        line-height: 1.05;
+        text-align: center;
+        cursor: pointer;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
       }
-      #ammoBadge {
-        padding: 5px 9px;
-        border-radius: 8px;
-        background: rgba(8, 20, 13, 0.92);
-        font-size: 12px;
+
+      .pizza-center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 74px;
+        height: 74px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: #222831;
+        border: 2px solid #f8fafc;
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58);
+      }
+      .pizza-center strong {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+      .pizza-center span {
+        font-size: 8px;
         font-weight: 700;
-        color: #ffd868;
-        white-space: nowrap;
+        color: #cbd5e1;
+        letter-spacing: 0.04em;
       }
 
       /* Modular House Build Palette */
       #buildPalette {
         position: fixed;
-        bottom: 66px;
+        bottom: 82px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
@@ -507,8 +669,8 @@
         gap: 5px;
         padding: 6px 8px;
         border-radius: 12px;
-        background: rgba(13, 28, 19, 0.94);
-        border: 1px solid rgba(164, 235, 82, 0.42);
+        background: rgba(34, 40, 49, 0.92);
+        border: 1px solid rgba(226, 232, 240, 0.36);
         box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
         pointer-events: auto;
         z-index: 22;
@@ -522,9 +684,9 @@
         gap: 1px;
         padding: 5px 9px;
         border-radius: 8px;
-        background: #193423;
-        border: 1px solid rgba(164, 235, 82, 0.2);
-        color: #e4f7d2;
+        background: #2c3440;
+        border: 1px solid rgba(226, 232, 240, 0.2);
+        color: #f8fafc;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -532,29 +694,29 @@
       .build-chip small {
         font-size: 9px;
         font-weight: 500;
-        color: #97cf7b;
+        color: #cbd5e1;
       }
       .build-chip.active {
-        background: #6ad128;
-        border-color: #dcff9e;
-        color: #0b1f10;
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
       .build-chip.active small {
-        color: #15381b;
+        color: #334155;
       }
 
       #statusToast {
         position: fixed;
-        top: 66px;
+        top: 64px;
         left: 50%;
         transform: translateX(-50%);
-        padding: 8px 16px;
+        padding: 7px 14px;
         border-radius: 8px;
-        background: rgba(14, 32, 21, 0.92);
-        border: 1px solid rgba(168, 240, 78, 0.55);
-        font-size: 13px;
+        background: rgba(34, 40, 49, 0.92);
+        border: 1px solid rgba(226, 232, 240, 0.42);
+        font-size: 12px;
         font-weight: 600;
-        color: #f4ffe4;
+        color: #f8fafc;
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.2s ease;
@@ -564,19 +726,19 @@
 
       #attackBtn {
         position: fixed;
-        right: 20px;
+        right: 18px;
         bottom: 92px;
         pointer-events: auto;
-        width: 68px;
-        height: 68px;
+        width: 66px;
+        height: 66px;
         border-radius: 50%;
-        background: rgba(158, 36, 26, 0.92);
-        border: 2px solid rgba(255, 190, 120, 0.8);
-        color: #fff6ec;
+        background: rgba(185, 42, 34, 0.92);
+        border: 2px solid rgba(248, 250, 252, 0.8);
+        color: #ffffff;
         font-family: "Outfit", system-ui, sans-serif;
         font-size: 11px;
         font-weight: 800;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
         z-index: 21;
         display: flex;
@@ -592,19 +754,19 @@
       #adsBtn,
       #rotateHudBtn {
         position: fixed;
-        right: 98px;
-        bottom: 98px;
+        right: 94px;
+        bottom: 96px;
         pointer-events: auto;
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
         border-radius: 50%;
-        background: rgba(20, 44, 30, 0.92);
-        border: 2px solid rgba(164, 235, 82, 0.72);
-        color: #f4ffe8;
+        background: rgba(34, 40, 49, 0.9);
+        border: 2px solid rgba(226, 232, 240, 0.65);
+        color: #f8fafc;
         font-family: "Outfit", system-ui, sans-serif;
         font-size: 10px;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.03em;
         box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
         z-index: 21;
         display: flex;
@@ -614,30 +776,26 @@
         gap: 2px;
       }
       #adsBtn.active {
-        background: #ffd868;
-        border-color: #fff3bd;
-        color: #1c1808;
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
       #rotateHudBtn {
-        background: rgba(30, 58, 92, 0.94);
-        border-color: rgba(120, 206, 255, 0.85);
+        background: rgba(45, 58, 76, 0.94);
+        border-color: rgba(186, 230, 253, 0.85);
       }
-      #rotateHudBtn:active,
-      #adsBtn:active,
-      #torchBtn:active {
-        transform: scale(0.93);
-      }
+
       #torchBtn {
         position: fixed;
-        right: 164px;
-        bottom: 98px;
+        right: 158px;
+        bottom: 96px;
         pointer-events: auto;
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
         border-radius: 50%;
-        background: rgba(20, 44, 30, 0.92);
-        border: 2px solid rgba(164, 235, 82, 0.72);
-        color: #f4ffe8;
+        background: rgba(34, 40, 49, 0.9);
+        border: 2px solid rgba(226, 232, 240, 0.65);
+        color: #f8fafc;
         font-family: "Outfit", system-ui, sans-serif;
         font-size: 10px;
         font-weight: 800;
@@ -651,26 +809,40 @@
         gap: 2px;
       }
       #torchBtn.active {
-        background: #ffe066;
-        border-color: #fff6c2;
-        color: #1c1808;
+        background: #fde047;
+        border-color: #fef9c3;
+        color: #181d24;
       }
       #torchBtn.dead {
-        border-color: rgba(255, 92, 92, 0.85);
-        color: #ffb4b4;
-      }
-      #crosshair.ads::before {
-        top: 6px;
-        height: 10px;
-        background: #ff4757;
-      }
-      #crosshair.ads::after {
-        left: 6px;
-        width: 10px;
-        background: #ff4757;
+        border-color: rgba(248, 113, 113, 0.85);
+        color: #fecaca;
       }
 
-      /* Crafting & Backpack Modals */
+      #emoteBtn {
+        position: fixed;
+        right: 22px;
+        bottom: 168px;
+        pointer-events: auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(34, 40, 49, 0.88);
+        border: 2px solid rgba(248, 250, 252, 0.65);
+        color: #fde047;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        z-index: 21;
+      }
+      #emoteBtn:active,
+      #rotateHudBtn:active,
+      #adsBtn:active,
+      #torchBtn:active {
+        transform: scale(0.93);
+      }
+
+      /* Crafting, Backpack & Pause Modals (Slate Gray & White) */
       #craftOverlay,
       #backpackOverlay {
         position: fixed;
@@ -679,7 +851,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(9, 21, 14, 0.78);
+        background: rgba(15, 19, 24, 0.78);
         padding: 14px;
       }
       .craft-card {
@@ -687,8 +859,8 @@
         max-width: 760px;
         max-height: 92vh;
         overflow-y: auto;
-        background: #102418;
-        border: 1px solid rgba(164, 235, 82, 0.36);
+        background: #222831;
+        border: 1px solid rgba(226, 232, 240, 0.32);
         border-radius: 16px;
         padding: 18px;
         box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
@@ -702,16 +874,16 @@
       .craft-cat-btn {
         padding: 6px 11px;
         border-radius: 8px;
-        background: #173222;
-        border: 1px solid rgba(164, 235, 82, 0.22);
-        color: #cce8b5;
+        background: #2e3642;
+        border: 1px solid rgba(226, 232, 240, 0.22);
+        color: #e2e8f0;
         font-size: 11px;
         font-weight: 700;
       }
       .craft-cat-btn.active {
-        background: #76d824;
-        border-color: #d6ff98;
-        color: #0e2212;
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
       .craft-layout {
         display: grid;
@@ -739,15 +911,15 @@
         gap: 10px;
         padding: 9px 11px;
         border-radius: 10px;
-        background: #173021;
-        border: 1px solid rgba(164, 235, 82, 0.16);
+        background: #2c3440;
+        border: 1px solid rgba(226, 232, 240, 0.16);
         text-align: left;
         width: 100%;
         transition: border-color 0.12s ease, background 0.12s ease;
       }
       .craft-row.selected {
-        background: #20452e;
-        border-color: #9ef03c;
+        background: #384252;
+        border-color: #f8fafc;
       }
       .craft-row-left {
         display: flex;
@@ -758,11 +930,11 @@
       .craft-info h3 {
         font-size: 12px;
         font-weight: 700;
-        color: #f4ffe8;
+        color: #f8fafc;
       }
       .craft-info p {
         font-size: 10px;
-        color: #9ed284;
+        color: #cbd5e1;
       }
       .craft-badge {
         font-size: 10px;
@@ -772,16 +944,16 @@
         white-space: nowrap;
       }
       .craft-badge.ready {
-        background: rgba(118, 216, 36, 0.2);
-        color: #a8f04e;
+        background: rgba(248, 250, 252, 0.18);
+        color: #f8fafc;
       }
       .craft-badge.missing {
-        background: rgba(255, 82, 99, 0.16);
-        color: #ff949e;
+        background: rgba(248, 113, 113, 0.2);
+        color: #fecaca;
       }
       .craft-preview {
-        background: #0c1b12;
-        border: 1px solid rgba(164, 235, 82, 0.24);
+        background: #1b2028;
+        border: 1px solid rgba(226, 232, 240, 0.24);
         border-radius: 12px;
         padding: 14px;
         display: flex;
@@ -798,8 +970,8 @@
         width: 48px;
         height: 48px;
         border-radius: 10px;
-        background: #163322;
-        border: 1px solid rgba(164, 235, 82, 0.28);
+        background: #2c3440;
+        border: 1px solid rgba(226, 232, 240, 0.28);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -817,27 +989,27 @@
         justify-content: space-between;
         padding: 6px 9px;
         border-radius: 8px;
-        background: #142b1d;
+        background: #28303b;
         font-size: 11px;
       }
       .craft-req-item.ok {
-        color: #c8f7a0;
+        color: #e2e8f0;
       }
       .craft-req-item.no {
-        color: #ff98a0;
+        color: #fca5a5;
       }
       .craft-do-btn {
         padding: 9px 14px;
         border-radius: 8px;
-        background: #76d824;
-        color: #0e2212;
+        background: #f8fafc;
+        color: #181d24;
         font-size: 12px;
         font-weight: 800;
         white-space: nowrap;
       }
       .craft-do-btn:disabled {
-        background: #233a2c !important;
-        color: #7ea085 !important;
+        background: #333c48 !important;
+        color: #94a3b8 !important;
         opacity: 0.65;
         cursor: not-allowed;
       }
@@ -858,8 +1030,8 @@
         gap: 8px;
         padding: 8px 9px;
         border-radius: 9px;
-        background: #173021;
-        border: 1px solid rgba(164, 235, 82, 0.16);
+        background: #2c3440;
+        border: 1px solid rgba(226, 232, 240, 0.18);
       }
       .bag-slot-val {
         font-size: 13px;
@@ -868,7 +1040,7 @@
       }
       .bag-slot-lbl {
         font-size: 10px;
-        color: #9ed284;
+        color: #cbd5e1;
         line-height: 1.2;
       }
 
@@ -880,17 +1052,17 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(9, 21, 14, 0.65);
+        background: rgba(15, 19, 24, 0.72);
         padding: 16px;
       }
 
       .pause-card {
         width: 100%;
-        max-width: 380px;
-        background: #12261a;
-        border: 1px solid rgba(164, 235, 82, 0.35);
+        max-width: 400px;
+        background: #222831;
+        border: 1px solid rgba(226, 232, 240, 0.34);
         border-radius: 16px;
-        padding: 24px;
+        padding: 22px;
         box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
       }
 
@@ -898,18 +1070,19 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
 
       .pause-head h2 {
         font-family: "Outfit", system-ui, sans-serif;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 700;
+        color: #f8fafc;
       }
 
       .pause-zone {
         font-size: 12px;
-        color: #9ee845;
+        color: #e2e8f0;
       }
 
       .pause-stats {
@@ -917,16 +1090,16 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
         text-align: center;
-        background: #0c1b12;
+        background: #1b2028;
         border-radius: 12px;
-        padding: 12px;
-        margin-bottom: 18px;
+        padding: 11px;
+        margin-bottom: 16px;
       }
 
       .pause-stat-lbl {
         font-size: 10px;
         text-transform: uppercase;
-        color: #8ac478;
+        color: #94a3b8;
         margin-bottom: 2px;
       }
 
@@ -953,14 +1126,14 @@
         width: 100%;
         padding: 9px 16px;
         border-radius: 12px;
-        border: 1px solid rgba(164, 235, 82, 0.25);
+        border: 1px solid rgba(226, 232, 240, 0.25);
         font-size: 12px;
         font-weight: 600;
-        color: #cde6b5;
+        color: #e2e8f0;
       }
 
       .pause-title-btn:hover {
-        background: #1a3525;
+        background: #2e3642;
       }
 
       .time-section {
@@ -971,7 +1144,7 @@
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #8ac478;
+        color: #cbd5e1;
         margin-bottom: 6px;
         text-align: center;
       }
@@ -985,22 +1158,22 @@
       .time-btn {
         padding: 8px 4px;
         border-radius: 10px;
-        background: #1a3525;
-        border: 1px solid rgba(164, 235, 82, 0.18);
+        background: #2c3440;
+        border: 1px solid rgba(226, 232, 240, 0.2);
         font-size: 11px;
         font-weight: 600;
-        color: #dff5c9;
+        color: #e2e8f0;
         transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
       }
 
       .time-btn:hover {
-        background: #234732;
+        background: #384252;
       }
 
       .time-btn.active {
-        background: #7cd82a;
-        border-color: #d6ff9c;
-        color: #0e2210;
+        background: #f8fafc;
+        border-color: #ffffff;
+        color: #181d24;
       }
 
       #webglFallback {
@@ -1010,15 +1183,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #183424;
+        background: #1a1f26;
         padding: 24px;
       }
 
       .fallback-card {
         max-width: 420px;
         text-align: center;
-        background: #102419;
-        border: 1px solid rgba(155, 232, 77, 0.3);
+        background: #222831;
+        border: 1px solid rgba(226, 232, 240, 0.3);
         border-radius: 16px;
         padding: 32px;
       }
@@ -1032,51 +1205,35 @@
       .fallback-card p {
         font-size: 14px;
         line-height: 1.5;
-        color: #cde6b5;
+        color: #cbd5e1;
       }
 
       @media (max-width: 720px) {
-        .hud-telemetry {
+        .hud-mini {
           top: 8px;
           left: 8px;
-          padding: 7px 9px;
-          max-width: calc(100vw - 172px);
-        }
-        .hud-clock-row {
-          flex-wrap: wrap;
-          gap: 4px;
-          font-size: 10px;
-          margin-bottom: 4px;
-          padding-bottom: 4px;
-        }
-        .hud-grid {
-          display: none;
-        }
-        .hud-hp-track {
-          width: 100%;
-        }
-        .hud-res-row {
-          font-size: 10px;
-          column-gap: 6px;
+          padding: 6px 9px;
+          min-width: 136px;
+          max-width: calc(100vw - 178px);
         }
         .hud-actions {
           top: 8px;
           right: 8px;
-          max-width: 152px;
+          max-width: 164px;
           gap: 5px;
         }
         .hud-btn {
           padding: 5px 8px;
           min-height: 34px;
           font-size: 11px;
-          border-radius: 10px;
+          border-radius: 9px;
         }
         .hud-icon-btn {
           width: 34px;
         }
         #statusToast {
           top: auto;
-          bottom: 198px;
+          bottom: 200px;
           font-size: 11px;
           padding: 6px 12px;
           max-width: calc(100vw - 24px);
@@ -1084,7 +1241,7 @@
           text-overflow: ellipsis;
         }
         #doorPromptWrap {
-          bottom: 144px;
+          bottom: 150px;
           left: 10px;
           right: 10px;
           transform: none;
@@ -1099,38 +1256,53 @@
         }
         #attackBtn {
           right: 12px;
-          bottom: 68px;
-          width: 60px;
-          height: 60px;
+          bottom: 84px;
+          width: 58px;
+          height: 58px;
         }
         #adsBtn,
         #rotateHudBtn {
-          right: 80px;
-          bottom: 72px;
-          width: 52px;
-          height: 52px;
+          right: 78px;
+          bottom: 88px;
+          width: 50px;
+          height: 50px;
           font-size: 9px;
         }
         #torchBtn {
-          right: 140px;
-          bottom: 72px;
-          width: 52px;
-          height: 52px;
+          right: 136px;
+          bottom: 88px;
+          width: 50px;
+          height: 50px;
           font-size: 9px;
         }
         #buildPalette {
-          bottom: 56px;
+          bottom: 146px;
           max-width: calc(100vw - 16px);
         }
-        #hotbarWrap {
+        #doorPromptWrap {
+          bottom: 202px;
+        }
+        #statusToast {
+          bottom: 244px;
+        }
+        #emoteBtn {
+          right: 14px;
+          bottom: 200px;
+          width: 42px;
+          height: 42px;
+        }
+        #weaponDock {
           bottom: 10px;
-          max-width: calc(100vw - 16px);
-          gap: 4px;
-          padding: 5px 6px;
         }
-        .slot-btn {
-          padding: 5px 7px;
-          font-size: 11px;
+        #weaponWheelBtn {
+          width: 54px;
+          height: 54px;
+        }
+        #vehicleHudStrip {
+          bottom: 10px;
+          padding: 6px 10px;
+          gap: 8px;
+          max-width: calc(100vw - 16px);
         }
       }
     </style>
@@ -1153,15 +1325,15 @@
           aria-label="Sunlit Meadow and Forest Cabin"
         >
           <g transform="translate(4, 10)">
-            <circle cx="34" cy="34" r="32" fill="#184726" stroke="#9ef03c" stroke-width="2.2" />
-            <path d="M14 48 L28 24 L38 38 L46 28 L56 48 Z" fill="#4ea4f5" opacity="0.85" />
-            <path d="M18 46 Q34 12 52 34 Q36 52 18 46 Z" fill="#87e828" />
-            <path d="M22 44 Q35 33 48 34" stroke="#15471a" stroke-width="2" fill="none" />
+            <circle cx="34" cy="34" r="32" fill="#2c3440" stroke="#f8fafc" stroke-width="2.2" />
+            <path d="M14 48 L28 24 L38 38 L46 28 L56 48 Z" fill="#94a3b8" opacity="0.9" />
+            <path d="M18 46 Q34 12 52 34 Q36 52 18 46 Z" fill="#f8fafc" />
+            <path d="M22 44 Q35 33 48 34" stroke="#222831" stroke-width="2" fill="none" />
           </g>
           <text
             x="82"
             y="38"
-            fill="#f6ffe8"
+            fill="#f8fafc"
             font-family="Outfit, sans-serif"
             font-weight="800"
             font-size="28"
@@ -1172,173 +1344,110 @@
           <text
             x="84"
             y="62"
-            fill="#aee86b"
+            fill="#cbd5e1"
             font-family="Plus Jakarta Sans, sans-serif"
             font-weight="600"
             font-size="14"
             letter-spacing="0.14em"
           >
-            FOREST CABIN &amp; CASCADE
+            SURVIVAL · CO-OP WORLD
           </text>
         </svg>
 
         <p class="title-desc">
-          Explore an endless world of sunlit forests, snowy mountain peaks, sun-baked desert dunes,
-          and underwater coral reefs—drive your 4-door tactical pickup, chop timber, craft gear, and
-          survive the night.
+          Survive forests, snowy mountains, desert dunes, and coral reefs solo offline or online with friends—see every ally move, equip guns, shine flashlights, and build shields in 3D.
         </p>
 
-        <button type="button" id="startBtn" data-start="true" class="btn-primary">
+        <div class="mp-box">
+          <div class="mp-mode-tabs">
+            <button type="button" id="modeOfflineBtn" class="mp-tab-btn active">Offline Solo</button>
+            <button type="button" id="modeOnlineBtn" class="mp-tab-btn">Online Multiplayer</button>
+          </div>
+          <div class="mp-row">
+            <input id="playerNameInput" class="mp-input" type="text" maxlength="16" placeholder="Your Name (e.g. Explorer)" value="Explorer" aria-label="Player name" />
+            <input id="roomCodeInput" class="mp-input hidden font-telemetry" type="text" maxlength="16" placeholder="Room Code" value="MEADOW-1" aria-label="Multiplayer room code" />
+          </div>
+        </div>
+
+        <button type="button" id="startBtn" data-start="true" class="btn-primary" style="width:100%;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="6 3 20 12 6 21 6 3" />
           </svg>
-          Explore World
+          <span id="startBtnLabel">Explore World</span>
         </button>
       </div>
 
       <div class="control-hint">
-        WASD Move · 1-4 Tools &amp; Build · Hold Click Shoot/Chop · F Door/Pickup/Craft · B Backpack · E Drive · L Lights · R Reload/Rotate
+        WASD Move · Tab / Wheel Circle Weapons · Happy Face Emotes · B Backpack &amp; Craft · F Interact · E Drive · L Flashlight
       </div>
     </div>
 
-    <!-- Active Gameplay HUD -->
+    <!-- Active Gameplay HUD (Minimal Slate-Gray & White) -->
     <div id="hudOverlay" class="hidden">
       <div id="damageFlash" aria-hidden="true"></div>
       <div id="crosshair" aria-hidden="true"></div>
       <div id="statusToast" role="status" aria-live="polite"></div>
 
-      <div class="hud-telemetry">
-        <div class="hud-zone">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="hud-mini">
+        <div class="hud-mini-top">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2.2" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
           <span id="hudZone">Sunlit Meadow</span>
         </div>
-        <div class="hud-clock-row font-telemetry">
-          <span class="hud-inline-stat">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffd868" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-            <b id="hudClock">11:02 AM</b>
-          </span>
-          <span class="hud-inline-stat">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7fd8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-            </svg>
-            <span id="hudWeather">Clear</span>
-          </span>
+        <div class="hud-mini-meta font-telemetry">
+          <span id="hudClock">11:02 AM</span>
+          <span>·</span>
+          <span id="hudWeather">Clear</span>
+          <span id="hudMpSep" class="hidden">·</span>
+          <span id="hudMpCount" class="hidden">1 Online</span>
         </div>
-        <div class="hud-grid font-telemetry">
-          <span class="hud-key">POS</span>
-          <span class="hud-val" id="hudPos">-10, 4 m</span>
-          <span class="hud-key">ALT / SPD</span>
-          <span class="hud-val"><span id="hudAlt">14 m</span> · <span id="hudSpd">0 m/s</span></span>
-        </div>
-        <div class="hud-hp-wrap font-telemetry">
-          <div class="hud-bar-row">
-            <span class="hud-inline-stat hud-key">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="#ff5263" aria-hidden="true">
-                <path d="M12 21s-7-4.35-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.1 0 3.8 1.2 4.8 2.7C12 6.2 13.7 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.65 12 21 12 21z" />
-              </svg>
-              HP
-            </span>
-            <span class="hud-val" id="hudHpText">100 / 100</span>
-          </div>
+        <div class="hud-hp-line font-telemetry">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="#f87171" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.1 0 3.8 1.2 4.8 2.7C12 6.2 13.7 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.65 12 21 12 21z" />
+          </svg>
           <div class="hud-hp-track"><div id="hudHpBar" class="hud-hp-fill"></div></div>
-          <div class="hud-bar-row" style="margin-top:5px;">
-            <span class="hud-inline-stat hud-key">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 22V6l4-3h8l4 3v16H3Z" />
-                <path d="M9 11h6" />
-              </svg>
-              FUEL
-            </span>
-            <span class="hud-val" id="hudFuelText">65%</span>
-          </div>
-          <div class="hud-hp-track"><div id="hudFuelBar" class="hud-fuel-fill" style="width:65%;"></div></div>
-          <div class="hud-res-row">
-            <span class="hud-inline-stat">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d99a56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z" />
-              </svg>
-              Wood <b id="hudWood">6</b>
-            </span>
-            <span class="hud-inline-stat">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db2c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 20 8 17 20 7 20 4 8 12 2" />
-              </svg>
-              Stone <b id="hudStone">4</b>
-            </span>
-            <span class="hud-inline-stat">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#85e0a3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-              </svg>
-              Scrap <b id="hudScrap">3</b>
-            </span>
-            <span class="hud-inline-stat">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff6b4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 20V7l3-3h8l3 3v13H5Z" />
-              </svg>
-              Cans <b id="hudCans">1</b>
-            </span>
-          </div>
+          <span id="hudHpText" style="font-size:11px;font-weight:700;">100</span>
         </div>
       </div>
 
       <div class="hud-actions">
-        <button
-          type="button"
-          id="camBtn"
-          tabindex="-1"
-          aria-label="Toggle camera perspective"
-          class="hud-btn"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ee845" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="squadBtn" tabindex="-1" aria-label="Multiplayer room settings" class="hud-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span id="squadBtnLabel">Offline</span>
+        </button>
+
+        <button type="button" id="camBtn" tabindex="-1" aria-label="Toggle camera perspective" class="hud-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
             <circle cx="12" cy="12" r="3" />
           </svg>
           <span id="camBtnLabel">1st Person</span>
         </button>
 
-        <button
-          type="button"
-          id="bagBtn"
-          tabindex="-1"
-          aria-label="Open backpack inventory"
-          class="hud-btn"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd868" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="bagBtn" tabindex="-1" aria-label="Open backpack inventory" class="hud-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10Z" />
             <path d="M9 6V4a3 3 0 0 1 6 0v2" />
             <path d="M8 14h8" />
           </svg>
-          <span>Bag [B]</span>
+          <span>Bag</span>
         </button>
 
-        <button
-          type="button"
-          id="fpsBtn"
-          tabindex="-1"
-          aria-label="Toggle frame rate and foliage density"
-          class="hud-btn font-telemetry"
-        >
+        <button type="button" id="fpsBtn" tabindex="-1" aria-label="Toggle frame rate and foliage density" class="hud-btn font-telemetry">
           <span id="fpsLabel">30 FPS</span>
         </button>
 
-        <button
-          type="button"
-          id="muteBtn"
-          tabindex="-1"
-          aria-label="Mute audio"
-          class="hud-btn hud-icon-btn"
-        >
-          <svg id="muteIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ee845" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="muteBtn" tabindex="-1" aria-label="Mute audio" class="hud-btn hud-icon-btn">
+          <svg id="muteIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
           <svg id="muteIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -1347,13 +1456,7 @@
           </svg>
         </button>
 
-        <button
-          type="button"
-          id="pauseBtn"
-          tabindex="-1"
-          aria-label="Pause game"
-          class="hud-btn hud-icon-btn"
-        >
+        <button type="button" id="pauseBtn" tabindex="-1" aria-label="Pause game" class="hud-btn hud-icon-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" />
             <rect x="14" y="4" width="4" height="16" />
@@ -1376,56 +1479,50 @@
         <button type="button" data-build="door" class="build-chip"><span>Door Wall</span><small>3W 1Sc</small></button>
         <button type="button" data-build="window" class="build-chip"><span>Window</span><small>3W</small></button>
         <button type="button" data-build="roof" class="build-chip"><span>Roof</span><small>3W</small></button>
+        <button type="button" data-build="forcefield" class="build-chip"><span>Force Field</span><small>1W 1St 3Sc</small></button>
         <button type="button" data-build="torch" class="build-chip"><span>Torch</span><small>1W 1Sc</small></button>
         <button type="button" data-build="shack" class="build-chip"><span>Full Shack</span><small>10W 2St 2Sc</small></button>
         <button type="button" id="rotateBuildBtn" class="build-chip"><span>Rotate [R]</span><small id="buildRotLbl">0°</small></button>
       </div>
 
-      <div id="hotbarWrap" aria-label="Weapons and gear">
-        <button type="button" id="slot1Btn" tabindex="-1" class="slot-btn active">
-          <span class="slot-key font-telemetry">1</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9" />
-            <path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z" />
-          </svg>
-          <span id="slot1Label">Axe</span>
-        </button>
-        <button type="button" id="slot2Btn" tabindex="-1" class="slot-btn locked">
-          <span class="slot-key font-telemetry">2</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 10h16l3-2v4l-3-1H9v4H6l-1-3H2v-2z" />
-            <path d="M12 11l1 5" />
-          </svg>
-          <span>Rifle</span>
-        </button>
-        <button type="button" id="slot3Btn" tabindex="-1" class="slot-btn locked">
-          <span class="slot-key font-telemetry">3</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 11h19v2H9l-3 4H3l2-4H2v-2z" />
-          </svg>
-          <span>Shotgun</span>
-        </button>
-        <button type="button" id="slot4Btn" tabindex="-1" class="slot-btn">
-          <span class="slot-key font-telemetry">4</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>Build</span>
-        </button>
-        <button type="button" id="medkitBtn" tabindex="-1" class="slot-btn">
-          <span class="slot-key font-telemetry">H</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff6e78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          <span id="medkitLabel">1</span>
-        </button>
-        <button type="button" id="lightsBtn" tabindex="-1" class="slot-btn hidden">
-          <span class="slot-key font-telemetry">L</span>
-          <span id="lightsLabel">Lights</span>
+      <!-- Compact Weapon Circle Trigger (Opens Pizza Wheel) -->
+      <div id="weaponDock">
+        <button type="button" id="weaponWheelBtn" tabindex="-1" aria-label="Open weapons pizza wheel">
+          <span id="weaponWheelIcon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9" />
+              <path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z" />
+            </svg>
+          </span>
+          <span id="weaponWheelLabel">AXE</span>
         </button>
         <div id="ammoBadge" class="font-telemetry hidden">30 / 120</div>
       </div>
+
+      <!-- Dedicated Vehicle-Only Dashboard (Only Shown When Driving) -->
+      <div id="vehicleHudStrip" class="hidden" aria-label="Pickup Truck Dashboard">
+        <div class="veh-stat font-telemetry">
+          <span class="veh-lbl">SPEED</span>
+          <span id="vehSpeedVal" class="veh-val">0 m/s</span>
+        </div>
+        <div class="veh-stat font-telemetry">
+          <span class="veh-lbl">FUEL <span id="hudFuelText">65%</span></span>
+          <div class="hud-fuel-track"><div id="hudFuelBar" class="hud-fuel-fill"></div></div>
+        </div>
+        <button type="button" id="lightsBtn" tabindex="-1" class="hud-btn" style="min-height:32px;padding:4px 10px;font-size:11px;">
+          <span id="lightsLabel">Lights [L]</span>
+        </button>
+      </div>
+
+      <!-- Free Fire-style Happy Face Emote Trigger -->
+      <button type="button" id="emoteBtn" tabindex="-1" aria-label="Open emotes menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
+        </svg>
+      </button>
 
       <button type="button" id="adsBtn" class="hidden" tabindex="-1" aria-label="Aim Down Sights">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1451,7 +1548,6 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4Z" />
           <line x1="6" y1="6" x2="18" y2="6" />
-          <line x1="12" y1="12" x2="12" y2="12" />
         </svg>
         <span id="torchBtnLbl">100%</span>
       </button>
@@ -1468,9 +1564,19 @@
         </span>
         <span id="attackBtnLabel">CHOP</span>
       </button>
+
+      <!-- Weapon Pizza Circle Radial Wheel -->
+      <div id="weaponWheelModal" class="radial-overlay hidden" role="dialog" aria-label="Weapon and gear radial selector">
+        <div id="weaponPizzaWheel" class="pizza-wheel"></div>
+      </div>
+
+      <!-- Happy Face Emote Radial Wheel -->
+      <div id="emoteWheelModal" class="radial-overlay hidden" role="dialog" aria-label="Emote radial selector">
+        <div id="emotePizzaWheel" class="pizza-wheel"></div>
+      </div>
     </div>
 
-    <!-- Explorer Backpack Modal (All 20 Collectible Survival Materials) -->
+    <!-- Explorer Backpack Modal (All 20 Materials + Portable Craft Button) -->
     <div id="backpackOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
       <div class="craft-card">
         <div class="pause-head">
@@ -1496,25 +1602,26 @@
             <div><div id="bagMedStat" class="bag-slot-val">1</div><div class="bag-slot-lbl">Field Medkits</div></div>
           </div>
           <div class="bag-slot">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe066" stroke-width="2"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4Z" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4Z" /></svg>
             <div><div id="bagTorchVal" class="bag-slot-val">Not Found</div><div class="bag-slot-lbl">Flashlight · <span id="bagBattCount">0</span> Batt</div></div>
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <button type="button" id="bagHealBtn" class="craft-do-btn" style="flex:1;padding:10px;">Use Medkit (<span id="bagMedCount">1</span>)</button>
-          <button type="button" id="bagBatteryBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#ffe066;">Load Battery</button>
-          <button type="button" id="bagRefuelBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#f59e0b;">Refuel Pickup</button>
-          <button type="button" id="bagBuildBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#4ea4f5;color:#fff;">Build House</button>
+          <button type="button" id="bagCraftBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#f8fafc;color:#181d24;">Craft Gear</button>
+          <button type="button" id="bagHealBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#cbd5e1;color:#181d24;">Use Medkit (<span id="bagMedCount">1</span>)</button>
+          <button type="button" id="bagBatteryBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#fde047;color:#181d24;">Load Battery</button>
+          <button type="button" id="bagRefuelBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#f59e0b;color:#181d24;">Refuel Pickup</button>
+          <button type="button" id="bagBuildBtn" class="craft-do-btn" style="flex:1;padding:10px;background:#38bdf8;color:#0f172a;">Build House</button>
         </div>
         <button type="button" id="closeBagBtn" class="btn-primary pause-resume">Close Backpack</button>
       </div>
     </div>
 
-    <!-- Camp Crafting Table Modal (Categorized Survival Workbench) -->
+    <!-- Portable & Camp Survival Crafting Modal -->
     <div id="craftOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="craftTitle">
       <div class="craft-card">
         <div class="pause-head" style="margin-bottom:12px;">
-          <h2 id="craftTitle">Survival Crafting Bench</h2>
+          <h2 id="craftTitle">Survival Crafting</h2>
           <span id="craftMatsLabel" class="pause-zone font-telemetry">W:6 · St:4 · Sc:3</span>
         </div>
         <div id="craftCategoryBar" class="craft-cats" role="tablist" aria-label="Crafting categories">
@@ -1532,22 +1639,22 @@
               <div class="craft-preview-head">
                 <div id="craftPreviewIcon" class="craft-preview-icon"></div>
                 <div>
-                  <h3 id="craftPreviewName" style="font-size:15px;font-weight:800;color:#f4ffe8;">Select Recipe</h3>
-                  <div id="craftPreviewOut" class="font-telemetry" style="font-size:11px;color:#9ef03c;margin-top:2px;">+1 Item</div>
+                  <h3 id="craftPreviewName" style="font-size:15px;font-weight:800;color:#f8fafc;">Select Recipe</h3>
+                  <div id="craftPreviewOut" class="font-telemetry" style="font-size:11px;color:#cbd5e1;margin-top:2px;">+1 Item</div>
                 </div>
               </div>
-              <p id="craftPreviewDesc" style="font-size:12px;line-height:1.45;color:#cce6b8;margin-top:10px;"></p>
-              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#8ac478;margin-top:12px;">Required Materials</div>
+              <p id="craftPreviewDesc" style="font-size:12px;line-height:1.45;color:#cbd5e1;margin-top:10px;"></p>
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-top:12px;">Required Materials</div>
               <div id="craftPreviewReqs" class="craft-req-list font-telemetry"></div>
             </div>
             <button type="button" id="craftSelectedBtn" class="craft-do-btn" style="width:100%;padding:11px;font-size:13px;">Craft Item</button>
           </div>
         </div>
-        <button type="button" id="closeCraftBtn" class="btn-primary pause-resume">Close Crafting Table</button>
+        <button type="button" id="closeCraftBtn" class="btn-primary pause-resume">Close Crafting</button>
       </div>
     </div>
 
-    <!-- Pause Modal (Clean Release Menu — No Teleport/Fly) -->
+    <!-- Pause & Online Squad Modal -->
     <div id="pauseOverlay" class="hidden">
       <div class="pause-card">
         <div class="pause-head">
@@ -1567,6 +1674,15 @@
           <div>
             <div class="pause-stat-lbl">Weather</div>
             <div id="pauseCam" class="pause-stat-val font-telemetry">Clear</div>
+          </div>
+        </div>
+
+        <div class="mp-box">
+          <div class="time-section-lbl" style="margin-bottom:2px;">Multiplayer Mode (<span id="pauseMpStatus">Offline Solo</span>)</div>
+          <div class="mp-row">
+            <input id="pauseRoomInput" class="mp-input font-telemetry" type="text" maxlength="16" placeholder="Room Code" value="MEADOW-1" aria-label="Room code" />
+            <button type="button" id="pauseJoinBtn" class="craft-do-btn" style="padding:8px 12px;">Join Online</button>
+            <button type="button" id="pauseOfflineBtn" class="craft-cat-btn" style="padding:8px 10px;">Offline</button>
           </div>
         </div>
 
@@ -4097,6 +4213,7 @@
             return true;
           },
           toggleDoor: () => { isDoorOpen = !isDoorOpen; return isDoorOpen; },
+          setDoorOpen: (v) => { isDoorOpen = Boolean(v); return isDoorOpen; },
           update: (dt, time, playerDist = 99, nightGlow = 0) => {
             const targetAngle = isDoorOpen ? -Math.PI * 0.56 : 0;
             doorAngle += (targetAngle - doorAngle) * (1 - Math.exp(-9 * dt));
@@ -5277,6 +5394,30 @@
               treeRec.capMesh.instanceMatrix.needsUpdate = true;
             }
           },
+          hideTreeByKey: (treeKey) => {
+            if (!treeKey) return false;
+            cutTreeSet.add(treeKey);
+            for (const list of chunkTrees.values()) {
+              for (const rec of list) {
+                if (rec.treeKey === treeKey && !rec.cut) {
+                  rec.cut = true;
+                  dummy.position.set(0, -999, 0);
+                  dummy.scale.set(0, 0, 0);
+                  dummy.updateMatrix();
+                  rec.trunkMesh.setMatrixAt(rec.idx, dummy.matrix);
+                  rec.trunkMesh.instanceMatrix.needsUpdate = true;
+                  rec.crownMesh.setMatrixAt(rec.idx, dummy.matrix);
+                  rec.crownMesh.instanceMatrix.needsUpdate = true;
+                  if (rec.capMesh) {
+                    rec.capMesh.setMatrixAt(rec.idx, dummy.matrix);
+                    rec.capMesh.instanceMatrix.needsUpdate = true;
+                  }
+                  return true;
+                }
+              }
+            }
+            return true;
+          },
           hideRockInstance: (rockRec) => {
             if (!rockRec || rockRec.mined) return;
             rockRec.mined = true;
@@ -5302,66 +5443,352 @@
       }
 
       /* ========================================================================
-         8. 3RD-PERSON EXPLORER AVATAR & PROCEDURAL WEB AUDIO
+         8. ARTICULATED 3D HUMANOID EXPLORER AVATAR (LOCAL 3P & MULTIPLAYER ALLIES)
          ======================================================================== */
-      function createPlayerAvatar(textures) {
+      function createPlayerAvatar(textures, opts = {}) {
+        const shirtColor = typeof opts.shirtHex === 'number' ? opts.shirtHex : 0x3b5266;
+        const playerLabel = opts.name ? String(opts.name).slice(0, 16) : '';
         const group = new THREE.Group();
         const bodyRoot = new THREE.Group();
         group.add(bodyRoot);
 
-        const tunicMat = new THREE.MeshLambertMaterial({ color: 0x2f7d32 });
-        const capeMat = new THREE.MeshLambertMaterial({ color: 0xc86428 });
-        const leatherMat = new THREE.MeshLambertMaterial({ color: 0x5d3b22 });
-        const skinMat = new THREE.MeshLambertMaterial({ color: 0xf4c7a1 });
-        const hatMat = new THREE.MeshLambertMaterial({ color: 0x3b6e28 });
-        const buckleMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.25, metalness: 0.85 });
+        const jacketMat = new THREE.MeshLambertMaterial({ color: shirtColor });
+        const innerTeeMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+        const pantsMat = new THREE.MeshLambertMaterial({ color: 0x2b3440 });
+        const bootMat = new THREE.MeshLambertMaterial({ color: 0x3b2618 });
+        const soleMat = new THREE.MeshLambertMaterial({ color: 0x181c22 });
+        const packMat = new THREE.MeshLambertMaterial({ color: 0x4b5340 });
+        const leatherMat = new THREE.MeshLambertMaterial({ color: 0x56361f });
+        const skinMat = new THREE.MeshLambertMaterial({ color: 0xe6b692 });
+        const hairMat = new THREE.MeshLambertMaterial({ color: 0x241912 });
+        const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+        const pupilMat = new THREE.MeshBasicMaterial({ color: 0x1b2430 });
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.35, metalness: 0.78 });
+        const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x20262e, roughness: 0.45, metalness: 0.72 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xf2c94c, roughness: 0.25, metalness: 0.85 });
+        const gunWoodMat = new THREE.MeshLambertMaterial({ color: 0x6b3e22 });
+        const flashMat = new THREE.MeshBasicMaterial({ color: 0xffc850, transparent: true, opacity: 0.9, depthWrite: false });
+        const beamConeMat = new THREE.MeshBasicMaterial({
+          color: 0xfff5cc,
+          transparent: true,
+          opacity: 0.16,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+        });
 
-        const makeMesh = (geo, mat, x, y, z) => {
+        const addPart = (parent, geo, mat, x, y, z, shadow = true) => {
           const m = new THREE.Mesh(geo, mat);
           m.position.set(x, y, z);
-          m.castShadow = true;
-          bodyRoot.add(m);
+          if (shadow) m.castShadow = true;
+          parent.add(m);
           return m;
         };
 
-        const leftLeg = makeMesh(new THREE.CapsuleGeometry(0.11, 0.36, 4, 8), leatherMat, -0.14, 0.3, 0);
-        const rightLeg = makeMesh(new THREE.CapsuleGeometry(0.11, 0.36, 4, 8), leatherMat, 0.14, 0.3, 0);
-        makeMesh(new THREE.CylinderGeometry(0.22, 0.3, 0.74, 10), tunicMat, 0, 0.88, 0);
-        makeMesh(new THREE.CylinderGeometry(0.25, 0.25, 0.1, 10), leatherMat, 0, 0.74, 0);
-        makeMesh(new THREE.BoxGeometry(0.12, 0.11, 0.06), buckleMat, 0, 0.74, -0.24);
-        makeMesh(new THREE.BoxGeometry(0.36, 0.42, 0.22), capeMat, 0, 0.96, 0.26);
-        const leftArm = makeMesh(new THREE.CapsuleGeometry(0.08, 0.36, 4, 8), tunicMat, -0.31, 0.92, 0);
-        const rightArm = makeMesh(new THREE.CapsuleGeometry(0.08, 0.36, 4, 8), tunicMat, 0.31, 0.92, 0);
-        makeMesh(new THREE.SphereGeometry(0.21, 12, 10), skinMat, 0, 1.46, 0);
-        makeMesh(new THREE.CylinderGeometry(0.12, 0.22, 0.26, 10), hatMat, 0, 1.66, 0);
-        makeMesh(new THREE.CylinderGeometry(0.38, 0.4, 0.05, 14), hatMat, 0, 1.56, 0);
+        // Articulated Legs (Hip -> Thigh -> Knee -> Shin & Boot)
+        const buildLeg = (sideX) => {
+          const hip = new THREE.Group();
+          hip.position.set(sideX, 0.88, 0);
+          bodyRoot.add(hip);
+          addPart(hip, new THREE.CylinderGeometry(0.105, 0.09, 0.42, 10), pantsMat, 0, -0.21, 0);
+          addPart(hip, new THREE.SphereGeometry(0.095, 8, 8), pantsMat, 0, -0.42, 0);
+          const knee = new THREE.Group();
+          knee.position.set(0, -0.42, 0);
+          hip.add(knee);
+          addPart(knee, new THREE.CylinderGeometry(0.085, 0.072, 0.34, 10), pantsMat, 0, -0.17, 0);
+          addPart(knee, new THREE.BoxGeometry(0.15, 0.12, 0.24), bootMat, 0, -0.37, -0.04);
+          addPart(knee, new THREE.BoxGeometry(0.16, 0.04, 0.26), soleMat, 0, -0.44, -0.04);
+          return { hip, knee };
+        };
+        const leftLeg = buildLeg(-0.13);
+        const rightLeg = buildLeg(0.13);
+
+        // Articulated Pelvis, Torso & Tactical Pack
+        const torso = new THREE.Group();
+        torso.position.set(0, 0.88, 0);
+        bodyRoot.add(torso);
+        addPart(torso, new THREE.BoxGeometry(0.36, 0.14, 0.23), pantsMat, 0, 0.05, 0);
+        addPart(torso, new THREE.BoxGeometry(0.38, 0.06, 0.25), leatherMat, 0, 0.09, 0);
+        addPart(torso, new THREE.BoxGeometry(0.09, 0.07, 0.04), goldMat, 0, 0.09, -0.13);
+        // Chest & shoulders
+        addPart(torso, new THREE.BoxGeometry(0.38, 0.44, 0.23), jacketMat, 0, 0.33, 0);
+        addPart(torso, new THREE.BoxGeometry(0.11, 0.41, 0.03), innerTeeMat, 0, 0.33, -0.112);
+        addPart(torso, new THREE.CylinderGeometry(0.10, 0.13, 0.07, 10), jacketMat, 0, 0.56, 0);
+        // Survival rucksack on back (+Z)
+        addPart(torso, new THREE.BoxGeometry(0.30, 0.36, 0.15), packMat, 0, 0.34, 0.17);
+        addPart(torso, new THREE.BoxGeometry(0.26, 0.13, 0.18), leatherMat, 0, 0.44, 0.17);
+
+        // Neck + Sculpted Head (tracks camera pitch up/down!)
+        const headPivot = new THREE.Group();
+        headPivot.position.set(0, 0.60, 0);
+        torso.add(headPivot);
+        addPart(headPivot, new THREE.CylinderGeometry(0.075, 0.085, 0.1, 10), skinMat, 0, 0.03, 0);
+        const skull = addPart(headPivot, new THREE.SphereGeometry(0.165, 14, 12), skinMat, 0, 0.20, 0);
+        skull.scale.set(0.92, 1.07, 0.98);
+        // Ears
+        addPart(headPivot, new THREE.SphereGeometry(0.038, 8, 8), skinMat, -0.155, 0.20, 0.01, false);
+        addPart(headPivot, new THREE.SphereGeometry(0.038, 8, 8), skinMat, 0.155, 0.20, 0.01, false);
+        // Styled Hair
+        const hairTop = addPart(headPivot, new THREE.SphereGeometry(0.172, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat, 0, 0.225, 0.015);
+        hairTop.scale.set(0.95, 1.04, 1.02);
+        addPart(headPivot, new THREE.BoxGeometry(0.26, 0.07, 0.12), hairMat, 0, 0.325, -0.09);
+        // Face features on -Z front
+        addPart(headPivot, new THREE.BoxGeometry(0.032, 0.055, 0.04), skinMat, 0, 0.185, -0.16, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.044, 0.026, 0.02), eyeWhiteMat, -0.056, 0.22, -0.152, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.044, 0.026, 0.02), eyeWhiteMat, 0.056, 0.22, -0.152, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.022, 0.022, 0.022), pupilMat, -0.054, 0.22, -0.158, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.022, 0.022, 0.022), pupilMat, 0.054, 0.22, -0.158, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.055, 0.014, 0.018), hairMat, -0.056, 0.252, -0.153, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.055, 0.014, 0.018), hairMat, 0.056, 0.252, -0.153, false);
+        addPart(headPivot, new THREE.BoxGeometry(0.065, 0.012, 0.015), leatherMat, 0, 0.135, -0.154, false);
+
+        // Articulated Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand + Held 3D Gear)
+        const buildArm = (sideX) => {
+          const shoulder = new THREE.Group();
+          shoulder.position.set(sideX, 0.50, 0);
+          torso.add(shoulder);
+          addPart(shoulder, new THREE.SphereGeometry(0.075, 10, 8), jacketMat, 0, -0.02, 0);
+          addPart(shoulder, new THREE.CylinderGeometry(0.068, 0.06, 0.26, 10), jacketMat, 0, -0.14, 0);
+          const elbow = new THREE.Group();
+          elbow.position.set(0, -0.27, 0);
+          shoulder.add(elbow);
+          addPart(elbow, new THREE.SphereGeometry(0.058, 8, 8), jacketMat, 0, 0, 0);
+          addPart(elbow, new THREE.CylinderGeometry(0.056, 0.048, 0.24, 10), jacketMat, 0, -0.12, 0);
+          addPart(elbow, new THREE.SphereGeometry(0.052, 8, 8), skinMat, 0, -0.26, 0);
+          const hand = new THREE.Group();
+          hand.position.set(0, -0.27, -0.02);
+          elbow.add(hand);
+          return { shoulder, elbow, hand };
+        };
+        const leftArm = buildArm(-0.28);
+        const rightArm = buildArm(0.28);
+
+        // Right-Hand Held 3D Props (Axe, Assault Rifle, Shotgun, Build Mallet)
+        const propAxe = new THREE.Group();
+        addPart(propAxe, new THREE.CylinderGeometry(0.022, 0.026, 0.68, 8), gunWoodMat, 0, -0.08, -0.24).rotation.x = Math.PI / 2;
+        const axeBlade = addPart(propAxe, new THREE.BoxGeometry(0.04, 0.17, 0.22), metalMat, 0, -0.02, -0.54);
+        propAxe.rotation.x = 0.25;
+        rightArm.hand.add(propAxe);
+
+        const propRifle = new THREE.Group();
+        addPart(propRifle, new THREE.BoxGeometry(0.055, 0.11, 0.44), darkMetalMat, 0, 0.02, -0.26);
+        addPart(propRifle, new THREE.CylinderGeometry(0.016, 0.016, 0.46, 8), darkMetalMat, 0, 0.04, -0.62).rotation.x = Math.PI / 2;
+        addPart(propRifle, new THREE.BoxGeometry(0.04, 0.18, 0.07), darkMetalMat, 0, -0.09, -0.34).rotation.x = 0.22;
+        addPart(propRifle, new THREE.BoxGeometry(0.05, 0.1, 0.22), darkMetalMat, 0, 0.0, 0.02);
+        const rifleFlash = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.28, 7), flashMat);
+        rifleFlash.rotation.x = -Math.PI / 2;
+        rifleFlash.position.set(0, 0.04, -0.96);
+        rifleFlash.visible = false;
+        propRifle.add(rifleFlash);
+        rightArm.hand.add(propRifle);
+
+        const propShotgun = new THREE.Group();
+        addPart(propShotgun, new THREE.BoxGeometry(0.06, 0.1, 0.36), darkMetalMat, 0, 0.02, -0.22);
+        addPart(propShotgun, new THREE.BoxGeometry(0.055, 0.1, 0.24), gunWoodMat, 0, 0.0, 0.02);
+        addPart(propShotgun, new THREE.CylinderGeometry(0.02, 0.02, 0.52, 8), metalMat, 0, 0.045, -0.56).rotation.x = Math.PI / 2;
+        addPart(propShotgun, new THREE.BoxGeometry(0.055, 0.055, 0.18), gunWoodMat, 0, 0.0, -0.45);
+        const sgFlash = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.34, 8), flashMat);
+        sgFlash.rotation.x = -Math.PI / 2;
+        sgFlash.position.set(0, 0.045, -0.92);
+        sgFlash.visible = false;
+        propShotgun.add(sgFlash);
+        rightArm.hand.add(propShotgun);
+
+        const propHammer = new THREE.Group();
+        addPart(propHammer, new THREE.CylinderGeometry(0.02, 0.024, 0.42, 8), gunWoodMat, 0, 0, -0.18).rotation.x = Math.PI / 2;
+        addPart(propHammer, new THREE.BoxGeometry(0.16, 0.1, 0.1), metalMat, 0, 0.01, -0.36);
+        rightArm.hand.add(propHammer);
+
+        // Left-Hand Held 3D Flashlight + Volumetric Cone Beam
+        const propTorch = new THREE.Group();
+        addPart(propTorch, new THREE.CylinderGeometry(0.032, 0.026, 0.26, 10), darkMetalMat, 0, 0, -0.10).rotation.x = Math.PI / 2;
+        const torchLens = new THREE.Mesh(new THREE.CircleGeometry(0.034, 10), new THREE.MeshBasicMaterial({ color: 0xfff6bf }));
+        torchLens.position.set(0, 0, -0.235);
+        torchLens.rotation.y = Math.PI;
+        propTorch.add(torchLens);
+        const torchBeamCone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.68, 3.6, 14, 1, true),
+          new THREE.MeshBasicMaterial({
+            color: 0xfff5cc,
+            transparent: true,
+            opacity: 0.11,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+          })
+        );
+        torchBeamCone.rotation.x = -Math.PI / 2;
+        torchBeamCone.position.set(0, 0, -2.02);
+        torchBeamCone.visible = false;
+        propTorch.add(torchBeamCone);
+        leftArm.hand.add(propTorch);
+        propTorch.visible = false;
+
+        // Floating Name Tag Sprite for Remote Players
+        let nameSprite = null;
+        if (playerLabel) {
+          const nc = document.createElement('canvas');
+          nc.width = 256;
+          nc.height = 56;
+          const nctx = nc.getContext('2d');
+          nctx.fillStyle = 'rgba(24, 29, 36, 0.82)';
+          nctx.beginPath();
+          nctx.roundRect(18, 8, 220, 40, 12);
+          nctx.fill();
+          nctx.strokeStyle = 'rgba(248, 250, 252, 0.5)';
+          nctx.lineWidth = 2;
+          nctx.stroke();
+          nctx.fillStyle = '#f8fafc';
+          nctx.font = '700 22px Outfit, sans-serif';
+          nctx.textAlign = 'center';
+          nctx.textBaseline = 'middle';
+          nctx.fillText(playerLabel, 128, 29);
+          const nTex = new THREE.CanvasTexture(nc);
+          nTex.colorSpace = THREE.SRGBColorSpace;
+          nameSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: nTex, transparent: true, depthTest: false }));
+          nameSprite.position.set(0, 2.12, 0);
+          nameSprite.scale.set(1.28, 0.28, 1);
+          group.add(nameSprite);
+        }
 
         const shadow = new THREE.Mesh(
-          new THREE.CircleGeometry(0.55, 16),
-          new THREE.MeshBasicMaterial({ map: textures.contactShadow, transparent: true, opacity: 0.45, depthWrite: false })
+          new THREE.CircleGeometry(0.54, 16),
+          new THREE.MeshBasicMaterial({ map: textures.contactShadow, transparent: true, opacity: 0.44, depthWrite: false })
         );
         shadow.rotation.x = -Math.PI / 2;
         shadow.position.y = 0.03;
         group.add(shadow);
 
+        let chopAnim = 0;
+        let fireAnim = 0;
+        let emoteTimer = 0;
+        let activeEmote = 'none';
+
         return {
           group,
-          setWalkCycle: (dist, speed, airborne) => {
+          torchAnchor: torchLens,
+          setWalkCycle: (dist, speed, airborne, state = null) => {
+            const slot = state?.activeSlot ?? 1;
+            const hasG = Boolean(state?.hasGuns);
+            const hasFlash = Boolean(state?.hasFlashlight);
+            const flashOn = Boolean(state?.flashlightOn);
+            const ads = state?.adsAmt ?? 0;
+            const headPitch = state?.pitch ?? 0;
+            const axeUp = Boolean(state?.axeUpgraded);
+
+            axeBlade.material = axeUp ? goldMat : metalMat;
+            propAxe.visible = slot === 1 || (!hasG && (slot === 2 || slot === 3));
+            propRifle.visible = slot === 2 && hasG;
+            propShotgun.visible = slot === 3 && hasG;
+            propHammer.visible = slot === 4;
+            propTorch.visible = hasFlash;
+            torchBeamCone.visible = hasFlash && flashOn;
+            torchLens.visible = hasFlash && flashOn;
+
+            if (chopAnim > 0) chopAnim = Math.max(0, chopAnim - 0.045);
+            if (fireAnim > 0) fireAnim = Math.max(0, fireAnim - 0.05);
+            rifleFlash.visible = propRifle.visible && fireAnim > 0.55;
+            sgFlash.visible = propShotgun.visible && fireAnim > 0.55;
+            if (emoteTimer > 0) {
+              emoteTimer = Math.max(0, emoteTimer - 0.016);
+              if (emoteTimer <= 0) activeEmote = 'none';
+            }
+
+            // Head tracks look pitch smoothly
+            headPivot.rotation.x = clamp(headPitch * 0.72, -0.65, 0.65);
+
+            // Legs gait (positive rotation.x = swing leg forward -Z)
             if (airborne) {
               bodyRoot.position.y = 0.04;
-              leftLeg.rotation.x = 0.35;
-              rightLeg.rotation.x = -0.35;
-              leftArm.rotation.x = -0.5;
-              rightArm.rotation.x = -0.5;
-              return;
+              leftLeg.hip.rotation.x = 0.42;
+              leftLeg.knee.rotation.x = -0.65;
+              rightLeg.hip.rotation.x = -0.35;
+              rightLeg.knee.rotation.x = -0.35;
+            } else {
+              const strideAmp = Math.min(1, speed / 10.5) * 0.68;
+              const phase = dist * 2.05;
+              const sw = Math.sin(phase) * strideAmp;
+              leftLeg.hip.rotation.x = sw;
+              rightLeg.hip.rotation.x = -sw;
+              leftLeg.knee.rotation.x = -Math.max(0, Math.sin(phase - 0.8)) * strideAmp * 0.95 - 0.06;
+              rightLeg.knee.rotation.x = -Math.max(0, -Math.sin(phase - 0.8)) * strideAmp * 0.95 - 0.06;
+              bodyRoot.position.y = Math.abs(Math.sin(phase)) * strideAmp * 0.065;
             }
-            const strideAmp = Math.min(1, speed / 10) * 0.55;
-            const swing = Math.sin(dist * 1.9) * strideAmp;
-            leftLeg.rotation.x = swing;
-            rightLeg.rotation.x = -swing;
-            leftArm.rotation.x = -swing * 0.75;
-            rightArm.rotation.x = swing * 0.75;
-            bodyRoot.position.y = Math.abs(Math.sin(dist * 1.9)) * strideAmp * 0.09;
+
+            // Emote overrides for upper body
+            if (activeEmote !== 'none' && emoteTimer > 0) {
+              const t = (2.8 - emoteTimer) * 7.5;
+              torso.rotation.set(0, 0, 0);
+              if (activeEmote === 'wave') {
+                // Wave with left hand so right-hand Rifle/Axe stays naturally lowered & upright
+                leftArm.shoulder.rotation.set(0.35, 0, -2.35 + Math.sin(t * 1.4) * 0.42);
+                leftArm.elbow.rotation.set(0.4, 0, 0);
+                rightArm.shoulder.rotation.set(0.28, 0, 0.14);
+                rightArm.elbow.rotation.set(0.55, 0, 0);
+                torchBeamCone.visible = false;
+                return;
+              }
+              if (activeEmote === 'cheer') {
+                leftArm.shoulder.rotation.set(0.25, 0, -2.42 - Math.sin(t * 1.6) * 0.24);
+                leftArm.elbow.rotation.set(0.32, 0, 0);
+                if (propRifle.visible || propShotgun.visible) {
+                  rightArm.shoulder.rotation.set(0.45, 0, 0.18 + Math.sin(t * 1.6) * 0.15);
+                  rightArm.elbow.rotation.set(0.55, 0, 0);
+                } else {
+                  rightArm.shoulder.rotation.set(0.25, 0, 2.42 + Math.sin(t * 1.6) * 0.24);
+                  rightArm.elbow.rotation.set(0.32, 0, 0);
+                }
+                torchBeamCone.visible = false;
+                bodyRoot.position.y = Math.abs(Math.sin(t * 1.1)) * 0.20;
+                return;
+              }
+              if (activeEmote === 'dance') {
+                torso.rotation.y = Math.sin(t * 0.9) * 0.35;
+                torso.rotation.z = Math.cos(t * 0.9) * 0.12;
+                leftArm.shoulder.rotation.set(1.0 + Math.sin(t * 1.6) * 0.45, 0, -0.55);
+                rightArm.shoulder.rotation.set(0.85 - Math.sin(t * 1.6) * 0.35, 0, 0.45);
+                leftArm.elbow.rotation.set(0.85, 0, 0);
+                rightArm.elbow.rotation.set(0.85, 0, 0);
+                bodyRoot.position.y = Math.abs(Math.sin(t * 1.8)) * 0.11;
+                return;
+              }
+              if (activeEmote === 'salute') {
+                rightArm.shoulder.rotation.set(1.25, -0.25, 1.15);
+                rightArm.elbow.rotation.set(1.55, 0, 0);
+                leftArm.shoulder.rotation.set(-0.08, 0, -0.1);
+                leftArm.elbow.rotation.set(0.2, 0, 0);
+                return;
+              }
+            }
+            torso.rotation.set(0, 0, 0);
+
+            const walkArm = Math.sin(dist * 2.05) * Math.min(1, speed / 10.5) * 0.48;
+            // Right arm stance: aiming two-handed gun vs swinging axe/hammer
+            if (propRifle.visible || propShotgun.visible) {
+              const kick = fireAnim * 0.24;
+              const aimLift = 1.24 + headPitch * 0.55 + kick + ads * 0.1;
+              rightArm.shoulder.rotation.set(aimLift, 0, -0.08);
+              rightArm.elbow.rotation.set(0.42 + kick * 0.6, 0, 0);
+              leftArm.shoulder.rotation.set(aimLift - 0.08, 0, -0.44);
+              leftArm.elbow.rotation.set(0.62, 0, 0);
+            } else {
+              const slash = Math.sin(chopAnim * Math.PI) * 1.45;
+              rightArm.shoulder.rotation.set(0.45 + walkArm * 0.65 + slash, 0, 0.08);
+              rightArm.elbow.rotation.set(0.55 - slash * 0.35, 0, 0);
+              if (hasFlash && flashOn) {
+                leftArm.shoulder.rotation.set(1.22 + headPitch * 0.6, 0, -0.05);
+                leftArm.elbow.rotation.set(0.32, 0, 0);
+              } else {
+                leftArm.shoulder.rotation.set(-walkArm * 0.8 + 0.08, 0, -0.08);
+                leftArm.elbow.rotation.set(0.32, 0, 0);
+              }
+            }
+          },
+          triggerChop: () => { chopAnim = 1.0; },
+          triggerFire: () => { fireAnim = 1.0; },
+          triggerEmote: (id) => {
+            activeEmote = id || 'none';
+            emoteTimer = id && id !== 'none' ? 2.8 : 0;
           },
           setVisible: (v) => { group.visible = v; },
         };
@@ -7682,8 +8109,9 @@
             spawnChips(hitActor.rec.wx, hitActor.rec.y, hitActor.rec.wz, 0xe6b672);
 
             if (hitActor.hp <= 0) {
-              fellActor(hitActor, Math.atan2(hitActor.rec.wx - playerX, hitActor.rec.wz - playerZ));
-              return { hit: true, felled: true };
+              const { treeKey, wx, wz } = hitActor.rec;
+              fellActor(hitActor, Math.atan2(wx - playerX, wz - playerZ));
+              return { hit: true, felled: true, treeKey, wx, wz };
             }
             return { hit: true, felled: false };
           },
@@ -8060,33 +8488,53 @@
       }
 
       /* ========================================================================
-         8G. MODULAR HOUSE / BASE BUILDING SYSTEM (RELOCATABLE SHELTERS)
+         8G. MODULAR HOUSE / BASE BUILDING SYSTEM (RELOCATABLE SHELTERS + FORCE FIELD)
          ======================================================================== */
       function createBuildingSystem(scene, textures) {
-        const GRID = 4.0;
         const woodPlankMat = new THREE.MeshLambertMaterial({ color: 0xffe4c2, map: textures.woodPlank });
         const trimMat = new THREE.MeshLambertMaterial({ color: 0x56341c });
         const stoneMat = new THREE.MeshLambertMaterial({ color: 0xd0d8de, map: textures.stone });
         const torchGlowMat = new THREE.MeshBasicMaterial({ color: 0xffc84a });
         const windowGlowMat = new THREE.MeshBasicMaterial({ color: 0xffe096, transparent: true, opacity: 0.55 });
+        const shieldEmitterMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.75 });
+        const shieldEnergyMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.42,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
         const ghostMat = new THREE.MeshBasicMaterial({ color: 0x62f584, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide });
 
+        // Gable triangular end infill geometry for upright pitched A-frame roofs
+        const gableShape = new THREE.Shape();
+        gableShape.moveTo(-2.02, 0);
+        gableShape.lineTo(2.02, 0);
+        gableShape.lineTo(0, 0.78);
+        gableShape.closePath();
+        const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.22, bevelEnabled: false });
+        gableGeo.translate(0, 0, -0.11);
+
         const COSTS = {
-          floor:  { wood: 2, stone: 0, scrap: 0, label: 'Timber Floor' },
-          wall:   { wood: 3, stone: 0, scrap: 0, label: 'Log Wall' },
-          door:   { wood: 3, stone: 0, scrap: 1, label: 'Door Wall' },
-          window: { wood: 3, stone: 0, scrap: 0, label: 'Window Wall' },
-          roof:   { wood: 3, stone: 0, scrap: 0, label: 'Sloped Roof' },
-          torch:  { wood: 1, stone: 0, scrap: 1, label: 'Camp Torch' },
-          shack:  { wood: 10, stone: 2, scrap: 2, label: 'Full Survival Shack' },
+          floor:      { wood: 2, stone: 0, scrap: 0, label: 'Timber Floor' },
+          wall:       { wood: 3, stone: 0, scrap: 0, label: 'Log Wall' },
+          door:       { wood: 3, stone: 0, scrap: 1, label: 'Door Wall' },
+          window:     { wood: 3, stone: 0, scrap: 0, label: 'Window Wall' },
+          roof:       { wood: 3, stone: 0, scrap: 0, label: 'Sloped Roof' },
+          forcefield: { wood: 1, stone: 1, scrap: 3, label: 'Force Field' },
+          torch:      { wood: 1, stone: 0, scrap: 1, label: 'Camp Torch' },
+          shack:      { wood: 10, stone: 2, scrap: 2, label: 'Full Survival Shack' },
         };
 
         const builtPieces = [];
+        const placedIds = new Set();
         const wallColliders = [];
         const doorEntries = [];
+        const doorMap = new Map();
         const shelterZones = [];
         const torchLights = [];
         const builtGlassWindows = [];
+        const forceFields = [];
 
         const buildPieceMesh = (kind, isGhost = false) => {
           const g = new THREE.Group();
@@ -8106,20 +8554,32 @@
             addB(4.1, 0.36, 4.1, mS, 0, 0.18, 0);
             addB(4.0, 0.22, 4.0, mW, 0, 0.47, 0);
           } else if (kind === 'wall') {
-            addB(4.0, 2.9, 0.28, mW, 0, 1.45, 0);
-            addB(0.24, 3.0, 0.34, mT, -1.9, 1.5, 0);
-            addB(0.24, 3.0, 0.34, mT, 1.9, 1.5, 0);
+            addB(4.0, 2.9, 0.32, mW, 0, 1.45, 0);
+            addB(0.28, 3.0, 0.38, mT, -1.9, 1.5, 0);
+            addB(0.28, 3.0, 0.38, mT, 1.9, 1.5, 0);
+          } else if (kind === 'forcefield') {
+            addB(4.0, 0.24, 0.34, isGhost ? ghostMat : shieldEmitterMat, 0, 0.12, 0);
+            addB(0.24, 2.95, 0.34, isGhost ? ghostMat : shieldEmitterMat, -1.92, 1.48, 0);
+            addB(0.24, 2.95, 0.34, isGhost ? ghostMat : shieldEmitterMat, 1.92, 1.48, 0);
+            addB(4.0, 0.16, 0.34, isGhost ? ghostMat : shieldEmitterMat, 0, 2.92, 0);
+            const panel = new THREE.Mesh(
+              new THREE.PlaneGeometry(3.68, 2.66),
+              isGhost ? ghostMat : shieldEnergyMat
+            );
+            panel.position.set(0, 1.52, 0);
+            g.add(panel);
+            if (!isGhost) forceFields.push(panel);
           } else if (kind === 'window') {
-            addB(1.15, 2.9, 0.28, mW, -1.42, 1.45, 0);
-            addB(1.15, 2.9, 0.28, mW, 1.42, 1.45, 0);
-            addB(1.72, 0.95, 0.28, mW, 0, 0.48, 0);
-            addB(1.72, 0.72, 0.28, mW, 0, 2.54, 0);
+            addB(1.15, 2.9, 0.32, mW, -1.42, 1.45, 0);
+            addB(1.15, 2.9, 0.32, mW, 1.42, 1.45, 0);
+            addB(1.72, 0.95, 0.32, mW, 0, 0.48, 0);
+            addB(1.72, 0.72, 0.32, mW, 0, 2.54, 0);
             const gMesh = addB(1.66, 1.18, 0.08, isGhost ? ghostMat : windowGlowMat, 0, 1.58, 0);
             g.userData.glassMesh = gMesh;
           } else if (kind === 'door') {
-            addB(1.1, 2.9, 0.28, mW, -1.45, 1.45, 0);
-            addB(1.1, 2.9, 0.28, mW, 1.45, 1.45, 0);
-            addB(1.8, 0.55, 0.28, mW, 0, 2.62, 0);
+            addB(1.1, 2.9, 0.32, mW, -1.45, 1.45, 0);
+            addB(1.1, 2.9, 0.32, mW, 1.45, 1.45, 0);
+            addB(1.8, 0.55, 0.32, mW, 0, 2.62, 0);
             const pivot = new THREE.Group();
             pivot.position.set(-0.88, 0.05, 0);
             g.add(pivot);
@@ -8129,20 +8589,33 @@
             pivot.add(dMesh);
             g.userData.doorPivot = pivot;
           } else if (kind === 'roof') {
-            addB(4.3, 0.2, 2.35, mT, 0, 3.25, -1.0, 0.32);
-            addB(4.3, 0.2, 2.35, mT, 0, 3.25, 1.0, -0.32);
+            // Proper upright A-frame pitched roof (/ \) peaking at z = 0
+            addB(4.36, 0.2, 2.36, mT, 0, 3.24, -1.0, -0.36);
+            addB(4.36, 0.2, 2.36, mT, 0, 3.24, 1.0, 0.36);
+            addB(4.40, 0.24, 0.26, mT, 0, 3.65, 0, 0);
+            const gLeft = new THREE.Mesh(gableGeo, mW);
+            gLeft.position.set(-1.90, 2.86, 0);
+            gLeft.rotation.y = Math.PI / 2;
+            const gRight = new THREE.Mesh(gableGeo, mW);
+            gRight.position.set(1.90, 2.86, 0);
+            gRight.rotation.y = Math.PI / 2;
+            if (!isGhost) {
+              gLeft.castShadow = gRight.castShadow = true;
+              gLeft.receiveShadow = gRight.receiveShadow = true;
+            }
+            g.add(gLeft, gRight);
           } else if (kind === 'torch') {
             addB(0.18, 1.7, 0.18, mT, 0, 0.85, 0);
             addB(0.32, 0.32, 0.32, isGhost ? ghostMat : torchGlowMat, 0, 1.82, 0);
           } else if (kind === 'shack') {
             addB(4.2, 0.26, 4.2, mS, 0, 0.12, 0);
             addB(4.0, 0.12, 4.0, mW, 0, 0.28, 0);
-            addB(4.0, 2.85, 0.26, mW, 0, 1.7, -1.9);
-            addB(0.26, 2.85, 4.0, mW, -1.9, 1.7, 0);
-            addB(0.26, 2.85, 4.0, mW, 1.9, 1.7, 0);
-            addB(1.1, 2.85, 0.26, mW, -1.45, 1.7, 1.9);
-            addB(1.1, 2.85, 0.26, mW, 1.45, 1.7, 1.9);
-            addB(1.8, 0.6, 0.26, mW, 0, 2.82, 1.9);
+            addB(4.0, 2.85, 0.30, mW, 0, 1.7, -1.9);
+            addB(0.30, 2.85, 4.0, mW, -1.9, 1.7, 0);
+            addB(0.30, 2.85, 4.0, mW, 1.9, 1.7, 0);
+            addB(1.1, 2.85, 0.30, mW, -1.45, 1.7, 1.9);
+            addB(1.1, 2.85, 0.30, mW, 1.45, 1.7, 1.9);
+            addB(1.8, 0.6, 0.30, mW, 0, 2.82, 1.9);
             const pivot = new THREE.Group();
             pivot.position.set(-0.88, 0.3, 1.9);
             g.add(pivot);
@@ -8150,8 +8623,17 @@
             dGeo.translate(0.87, 1.12, 0);
             pivot.add(new THREE.Mesh(dGeo, mT));
             g.userData.doorPivot = pivot;
-            addB(4.4, 0.2, 2.45, mT, 0, 3.45, -1.0, 0.32);
-            addB(4.4, 0.2, 2.45, mT, 0, 3.45, 1.0, -0.32);
+            // Upright gabled A-frame roof atop shack walls
+            addB(4.42, 0.2, 2.46, mT, 0, 3.44, -1.0, -0.36);
+            addB(4.42, 0.2, 2.46, mT, 0, 3.44, 1.0, 0.36);
+            addB(4.46, 0.24, 0.26, mT, 0, 3.85, 0, 0);
+            const gLeft = new THREE.Mesh(gableGeo, mW);
+            gLeft.position.set(-1.90, 3.06, 0);
+            gLeft.rotation.y = Math.PI / 2;
+            const gRight = new THREE.Mesh(gableGeo, mW);
+            gRight.position.set(1.90, 3.06, 0);
+            gRight.rotation.y = Math.PI / 2;
+            g.add(gLeft, gRight);
             addB(0.24, 0.26, 0.24, isGhost ? ghostMat : torchGlowMat, 0, 2.8, 0);
           }
           return g;
@@ -8185,8 +8667,8 @@
             if (nearestFloor) {
               const fx = Math.round((rx - nearestFloor.x) / 4) * 4 + nearestFloor.x;
               const fz = Math.round((rz - nearestFloor.z) / 4) * 4 + nearestFloor.z;
-              const fy = activeKind === 'roof' && Math.hypot(rx - nearestFloor.x, rz - nearestFloor.z) < 2.6
-                ? nearestFloor.y
+              const fy = activeKind === 'roof' && Math.hypot(rx - nearestFloor.x, rz - nearestFloor.z) < 2.8
+                ? nearestFloor.y + 0.12
                 : getHeight(fx, fz);
               return { x: fx, y: fy, z: fz, rotY };
             }
@@ -8195,7 +8677,7 @@
             return { x: sx, y: getHeight(sx, sz), z: sz, rotY };
           }
 
-          if ((activeKind === 'wall' || activeKind === 'door' || activeKind === 'window') && nearestFloor) {
+          if ((activeKind === 'wall' || activeKind === 'door' || activeKind === 'window' || activeKind === 'forcefield') && nearestFloor) {
             const edgeOffset = 1.92;
             let ex = nearestFloor.x;
             let ez = nearestFloor.z;
@@ -8211,38 +8693,39 @@
           return { x: sx, y: getHeight(sx, sz), z: sz, rotY };
         };
 
-        const addBoxCollider = (cx, cz, hx, hz) => {
-          wallColliders.push({ minX: cx - hx, maxX: cx + hx, minZ: cz - hz, maxZ: cz + hz });
+        const addBoxCollider = (cx, cz, hx, hz, minY = -999, maxY = 999) => {
+          wallColliders.push({ minX: cx - hx, maxX: cx + hx, minZ: cz - hz, maxZ: cz + hz, minY, maxY });
         };
 
         const registerWallCollision = (kind, x, y, z, rotY, obj) => {
           const cos = Math.abs(Math.cos(rotY));
           const rot90 = cos < 0.5;
-          if (kind === 'wall' || kind === 'window') {
-            addBoxCollider(x, z, rot90 ? 0.24 : 2.0, rot90 ? 2.0 : 0.24);
+          const doorKey = `built:${Math.round(x * 10)},${Math.round(z * 10)}`;
+          if (kind === 'wall' || kind === 'window' || kind === 'forcefield') {
+            // Overlap wall corners slightly (2.08 half-width, 0.34 half-thickness) so players never slip through
+            addBoxCollider(x, z, rot90 ? 0.34 : 2.08, rot90 ? 2.08 : 0.34, y - 0.5, y + 3.4);
             if (kind === 'window' && obj.userData.glassMesh) {
               builtGlassWindows.push({
                 mesh: obj.userData.glassMesh,
-                x,
-                y: y + 1.58,
-                z,
-                rad: 0.92,
-                shattered: false,
+                x, y: y + 1.58, z, rad: 0.92, shattered: false,
               });
             }
           } else if (kind === 'door') {
             const p = obj.userData.doorPivot;
-            doorEntries.push({
+            const entry = {
+              key: doorKey,
               x, z, rotY, pivot: p, open: false, angle: 0,
               doorPos: new THREE.Vector3(x, y + 1.4, z),
-              collider: { minX: x - (rot90 ? 0.24 : 0.9), maxX: x + (rot90 ? 0.24 : 0.9), minZ: z - (rot90 ? 0.9 : 0.24), maxZ: z + (rot90 ? 0.9 : 0.24), active: true },
-            });
+              collider: { minX: x - (rot90 ? 0.34 : 0.95), maxX: x + (rot90 ? 0.34 : 0.95), minZ: z - (rot90 ? 0.95 : 0.34), maxZ: z + (rot90 ? 0.95 : 0.34), minY: y - 0.5, maxY: y + 3.4, active: true },
+            };
+            doorEntries.push(entry);
+            doorMap.set(doorKey, entry);
             if (!rot90) {
-              addBoxCollider(x - 1.45, z, 0.55, 0.22);
-              addBoxCollider(x + 1.45, z, 0.55, 0.22);
+              addBoxCollider(x - 1.45, z, 0.62, 0.34, y - 0.5, y + 3.4);
+              addBoxCollider(x + 1.45, z, 0.62, 0.34, y - 0.5, y + 3.4);
             } else {
-              addBoxCollider(x, z - 1.45, 0.22, 0.55);
-              addBoxCollider(x, z + 1.45, 0.22, 0.55);
+              addBoxCollider(x, z - 1.45, 0.34, 0.62, y - 0.5, y + 3.4);
+              addBoxCollider(x, z + 1.45, 0.34, 0.62, y - 0.5, y + 3.4);
             }
           } else if (kind === 'roof') {
             shelterZones.push({ x, y, z, rad: 2.8 });
@@ -8261,9 +8744,13 @@
             const [lx, lz] = toWorld(-1.9, 0);
             const [rx, rz] = toWorld(1.9, 0);
             const [fx, fz] = toWorld(0, 1.9);
-            addBoxCollider(bx, bz, rot90 ? 0.22 : 2.0, rot90 ? 2.0 : 0.22);
-            addBoxCollider(lx, lz, rot90 ? 2.0 : 0.22, rot90 ? 0.22 : 2.0);
-            addBoxCollider(rx, rz, rot90 ? 2.0 : 0.22, rot90 ? 0.22 : 2.0);
+            addBoxCollider(bx, bz, rot90 ? 0.34 : 2.08, rot90 ? 2.08 : 0.34, y - 0.5, y + 3.4);
+            addBoxCollider(lx, lz, rot90 ? 2.08 : 0.34, rot90 ? 0.34 : 2.08, y - 0.5, y + 3.4);
+            addBoxCollider(rx, rz, rot90 ? 2.08 : 0.34, rot90 ? 0.34 : 2.08, y - 0.5, y + 3.4);
+            const [flx, flz] = toWorld(-1.45, 1.9);
+            const [frx, frz] = toWorld(1.45, 1.9);
+            addBoxCollider(flx, flz, rot90 ? 0.34 : 0.62, rot90 ? 0.62 : 0.34, y - 0.5, y + 3.4);
+            addBoxCollider(frx, frz, rot90 ? 0.34 : 0.62, rot90 ? 0.62 : 0.34, y - 0.5, y + 3.4);
             shelterZones.push({ x, y, z, rad: 2.9 });
             if (torchLights.length < 2) {
               const tl = new THREE.PointLight(0xffb44c, 2.2, 18, 1.5);
@@ -8271,14 +8758,34 @@
               scene.add(tl);
               torchLights.push(tl);
             }
-            doorEntries.push({
+            const shackDoorKey = `built:${Math.round(fx * 10)},${Math.round(fz * 10)}`;
+            const entry = {
+              key: shackDoorKey,
               x: fx, z: fz, rotY, pivot: obj.userData.doorPivot, open: false, angle: 0,
               doorPos: new THREE.Vector3(fx, y + 1.4, fz),
-              collider: { minX: fx - (rot90 ? 0.24 : 0.9), maxX: fx + (rot90 ? 0.24 : 0.9), minZ: fz - (rot90 ? 0.9 : 0.24), maxZ: fz + (rot90 ? 0.9 : 0.24), active: true },
-            });
+              collider: { minX: fx - (rot90 ? 0.34 : 0.95), maxX: fx + (rot90 ? 0.34 : 0.95), minZ: fz - (rot90 ? 0.95 : 0.34), maxZ: fz + (rot90 ? 0.95 : 0.34), minY: y - 0.5, maxY: y + 3.4, active: true },
+            };
+            doorEntries.push(entry);
+            doorMap.set(shackDoorKey, entry);
           }
         };
 
+        const placePieceRecord = (id, kind, x, y, z, rotY) => {
+          if (id && placedIds.has(id)) return null;
+          if (!COSTS[kind]) return null;
+          const finalId = id || `${kind}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+          placedIds.add(finalId);
+          const obj = buildPieceMesh(kind, false);
+          obj.position.set(x, y, z);
+          obj.rotation.y = rotY;
+          scene.add(obj);
+          const rec = { id: finalId, kind, x, y, z, rotY, obj };
+          builtPieces.push(rec);
+          registerWallCollision(kind, x, y, z, rotY, obj);
+          return rec;
+        };
+
+        let pulsePhase = 0;
         return {
           COSTS,
           get count() { return builtPieces.length; },
@@ -8289,6 +8796,7 @@
             for (const d of doorEntries) if (!d.open) all.push(d.collider);
             return all;
           },
+          getPiecesSummary: () => builtPieces.map((b) => ({ id: b.id, kind: b.kind, x: b.x, y: b.y, z: b.z, rotY: b.rotY })),
           setKind: (k) => {
             if (!COSTS[k]) return;
             activeKind = k;
@@ -8310,13 +8818,15 @@
           },
           place: (playerPos, yaw) => {
             const p = getPlacementPose(playerPos, yaw);
-            const obj = buildPieceMesh(activeKind, false);
-            obj.position.set(p.x, p.y, p.z);
-            obj.rotation.y = p.rotY;
-            scene.add(obj);
-            builtPieces.push({ kind: activeKind, x: p.x, y: p.y, z: p.z, obj });
-            registerWallCollision(activeKind, p.x, p.y, p.z, p.rotY, obj);
-            return COSTS[activeKind];
+            const rec = placePieceRecord(null, activeKind, p.x, p.y, p.z, p.rotY);
+            return {
+              cost: COSTS[activeKind],
+              piece: rec ? { id: rec.id, kind: rec.kind, x: rec.x, y: rec.y, z: rec.z, rotY: rec.rotY } : null,
+            };
+          },
+          addRemotePiece: (piece) => {
+            if (!piece || !piece.kind) return null;
+            return placePieceRecord(piece.id, piece.kind, Number(piece.x) || 0, Number(piece.y) || 0, Number(piece.z) || 0, Number(piece.rotY) || 0);
           },
           findGlassHit: (origin, dir, maxDist = 75) => {
             let best = null;
@@ -8353,7 +8863,13 @@
               const perpSq = _to.lengthSq() - proj * proj;
               if (perpSq <= 1.65 * 1.65) {
                 bestDist = proj;
-                best = { material: 'wood', dist: proj, x: origin.x + dir.x * proj, y: origin.y + dir.y * proj, z: origin.z + dir.z * proj };
+                best = {
+                  material: bp.kind === 'forcefield' ? 'metal' : 'wood',
+                  dist: proj,
+                  x: origin.x + dir.x * proj,
+                  y: origin.y + dir.y * proj,
+                  z: origin.z + dir.z * proj,
+                };
               }
             }
             return best;
@@ -8372,6 +8888,12 @@
             d.open = !d.open;
             return d.open;
           },
+          setDoorState: (key, open) => {
+            const d = doorMap.get(key);
+            if (!d) return false;
+            d.open = Boolean(open);
+            return true;
+          },
           isInsideShelter: (px, py, pz) => {
             for (const sz of shelterZones) {
               if (Math.hypot(px - sz.x, pz - sz.z) < sz.rad && Math.abs(py - sz.y) < 3.8) return true;
@@ -8387,6 +8909,10 @@
             return -999;
           },
           update: (dt) => {
+            pulsePhase += dt;
+            if (forceFields.length > 0) {
+              shieldEnergyMat.opacity = 0.34 + Math.sin(pulsePhase * 4.2) * 0.1;
+            }
             for (const d of doorEntries) {
               const tgt = d.open ? -Math.PI * 0.56 : 0;
               d.angle = lerp(d.angle, tgt, 1 - Math.exp(-9 * dt));
@@ -8532,23 +9058,29 @@
       const backpackOverlay = document.getElementById('backpackOverlay');
       const webglFallback = document.getElementById('webglFallback');
 
+      const modeOfflineBtn = document.getElementById('modeOfflineBtn');
+      const modeOnlineBtn = document.getElementById('modeOnlineBtn');
+      const playerNameInput = document.getElementById('playerNameInput');
+      const roomCodeInput = document.getElementById('roomCodeInput');
+      const startBtnLabel = document.getElementById('startBtnLabel');
+
       const hudZoneEl = document.getElementById('hudZone');
       const hudClockEl = document.getElementById('hudClock');
       const hudWeatherEl = document.getElementById('hudWeather');
-      const hudPosEl = document.getElementById('hudPos');
-      const hudAltEl = document.getElementById('hudAlt');
-      const hudSpdEl = document.getElementById('hudSpd');
+      const hudMpSep = document.getElementById('hudMpSep');
+      const hudMpCount = document.getElementById('hudMpCount');
       const hudHpText = document.getElementById('hudHpText');
       const hudHpBar = document.getElementById('hudHpBar');
       const hudFuelText = document.getElementById('hudFuelText');
       const hudFuelBar = document.getElementById('hudFuelBar');
-      const hudWoodEl = document.getElementById('hudWood');
-      const hudStoneEl = document.getElementById('hudStone');
-      const hudScrapEl = document.getElementById('hudScrap');
-      const hudCansEl = document.getElementById('hudCans');
+      const vehicleHudStrip = document.getElementById('vehicleHudStrip');
+      const vehSpeedVal = document.getElementById('vehSpeedVal');
+
       const crosshairEl = document.getElementById('crosshair');
       const damageFlashEl = document.getElementById('damageFlash');
       const statusToastEl = document.getElementById('statusToast');
+      const squadBtn = document.getElementById('squadBtn');
+      const squadBtnLabel = document.getElementById('squadBtnLabel');
       const camBtnLabel = document.getElementById('camBtnLabel');
       const fpsLabel = document.getElementById('fpsLabel');
       const muteBtn = document.getElementById('muteBtn');
@@ -8563,12 +9095,16 @@
       const buildPalette = document.getElementById('buildPalette');
       const buildRotLbl = document.getElementById('buildRotLbl');
       const buildChipBtns = Array.from(document.querySelectorAll('#buildPalette [data-build]'));
-      const slot1Btn = document.getElementById('slot1Btn');
-      const slot1Label = document.getElementById('slot1Label');
-      const slot2Btn = document.getElementById('slot2Btn');
-      const slot3Btn = document.getElementById('slot3Btn');
-      const slot4Btn = document.getElementById('slot4Btn');
-      const medkitLabel = document.getElementById('medkitLabel');
+      const weaponDock = document.getElementById('weaponDock');
+      const weaponWheelBtn = document.getElementById('weaponWheelBtn');
+      const weaponWheelIcon = document.getElementById('weaponWheelIcon');
+      const weaponWheelLabel = document.getElementById('weaponWheelLabel');
+      const weaponWheelModal = document.getElementById('weaponWheelModal');
+      const weaponPizzaWheel = document.getElementById('weaponPizzaWheel');
+      const emoteBtn = document.getElementById('emoteBtn');
+      const emoteWheelModal = document.getElementById('emoteWheelModal');
+      const emotePizzaWheel = document.getElementById('emotePizzaWheel');
+
       const lightsBtn = document.getElementById('lightsBtn');
       const lightsLabel = document.getElementById('lightsLabel');
       const ammoBadge = document.getElementById('ammoBadge');
@@ -8582,6 +9118,10 @@
       const pausePosEl = document.getElementById('pausePos');
       const pauseAltEl = document.getElementById('pauseAlt');
       const pauseCamEl = document.getElementById('pauseCam');
+      const pauseMpStatus = document.getElementById('pauseMpStatus');
+      const pauseRoomInput = document.getElementById('pauseRoomInput');
+      const pauseJoinBtn = document.getElementById('pauseJoinBtn');
+      const pauseOfflineBtn = document.getElementById('pauseOfflineBtn');
 
       const craftMatsLabel = document.getElementById('craftMatsLabel');
       const craftCategoryBar = document.getElementById('craftCategoryBar');
@@ -8601,6 +9141,7 @@
       const bagSgAmmoEl = document.getElementById('bagSgAmmo');
       const bagMedStatEl = document.getElementById('bagMedStat');
       const bagMedCountEl = document.getElementById('bagMedCount');
+      const bagCraftBtn = document.getElementById('bagCraftBtn');
       const bagHealBtn = document.getElementById('bagHealBtn');
       const bagBatteryBtn = document.getElementById('bagBatteryBtn');
       const bagTorchValEl = document.getElementById('bagTorchVal');
@@ -9183,59 +9724,436 @@
         return true;
       }
 
+      let craftReturnPhase = 'playing';
+      let chopSeq = 0;
+      let fireSeq = 0;
+      let lastFireSlot = 2;
+      let emoteId = 'none';
+      let emoteSeq = 0;
+      let weaponWheelOpen = false;
+      let emoteWheelOpen = false;
+
+      let mpDesiredMode = 'offline'; // 'offline' | 'online'
+      let mpRoomId = 'MEADOW-1';
+      let mpPlayerName = 'Explorer';
+      let mpSelfId = null;
+      let mpWs = null;
+      let mpConnected = false;
+      let mpLastSendMs = 0;
+      const remotePlayers = new Map();
+
+      function closeAllWheels() {
+        weaponWheelOpen = false;
+        emoteWheelOpen = false;
+        weaponWheelModal.classList.add('hidden');
+        emoteWheelModal.classList.add('hidden');
+      }
+
+      const WHEEL_ICONS = {
+        axe: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9"/><path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z"/></svg>`,
+        rifle: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16l3-2v4l-3-1H9v4H6l-1-3H2v-2z"/></svg>`,
+        shotgun: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h19v2H9l-3 4H3l2-4H2v-2z"/></svg>`,
+        build: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>`,
+        torch: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12v4Z"/><line x1="6" y1="6" x2="18" y2="6"/></svg>`,
+        medkit: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+        wave: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v2a7 7 0 0 0 14 0v-2"/></svg>`,
+        cheer: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3"/><path d="M5 5l4 5h6l4-5"/><path d="M10 15v6M14 15v6"/></svg>`,
+        dance: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+        salute: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/><path d="M15 8l4-3"/></svg>`,
+        stop: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      };
+
+      function renderPizzaWheel(containerEl, slices, centerTitle, centerSub, onSelect) {
+        const N = slices.length;
+        const R_OUT = 136;
+        const R_IN = 46;
+        const R_MID = 93;
+        const CX = 150;
+        const CY = 150;
+
+        let svgPaths = '';
+        let sliceLabelsHtml = '';
+        for (let i = 0; i < N; i++) {
+          const s = slices[i];
+          const a0 = (-Math.PI / 2) + (i / N) * Math.PI * 2 + 0.025;
+          const a1 = (-Math.PI / 2) + ((i + 1) / N) * Math.PI * 2 - 0.025;
+          const mid = (a0 + a1) / 2;
+
+          const x0 = CX + Math.cos(a0) * R_OUT;
+          const y0 = CY + Math.sin(a0) * R_OUT;
+          const x1 = CX + Math.cos(a1) * R_OUT;
+          const y1 = CY + Math.sin(a1) * R_OUT;
+          const ix1 = CX + Math.cos(a1) * R_IN;
+          const iy1 = CY + Math.sin(a1) * R_IN;
+          const ix0 = CX + Math.cos(a0) * R_IN;
+          const iy0 = CY + Math.sin(a0) * R_IN;
+
+          const d = [
+            `M ${x0.toFixed(1)} ${y0.toFixed(1)}`,
+            `A ${R_OUT} ${R_OUT} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+            `L ${ix1.toFixed(1)} ${iy1.toFixed(1)}`,
+            `A ${R_IN} ${R_IN} 0 0 0 ${ix0.toFixed(1)} ${iy0.toFixed(1)}`,
+            'Z',
+          ].join(' ');
+
+          const fill = s.active ? '#f8fafc' : s.disabled ? '#1e242d' : '#28303b';
+          const stroke = s.active ? '#ffffff' : 'rgba(226,232,240,0.34)';
+          svgPaths += `<path class="pizza-wedge" data-slice-idx="${i}" d="${d}" fill="${fill}" fill-opacity="0.94" stroke="${stroke}" stroke-width="2" />`;
+
+          const lx = CX + Math.cos(mid) * R_MID;
+          const ly = CY + Math.sin(mid) * R_MID;
+          const color = s.active ? '#181d24' : s.disabled ? '#64748b' : '#f8fafc';
+          sliceLabelsHtml += `
+            <button type="button" data-slice-btn="${i}" class="pizza-slice-label" aria-label="${s.label}" style="left:${((lx / 300) * 100).toFixed(2)}%;top:${((ly / 300) * 100).toFixed(2)}%;color:${color};pointer-events:auto;">
+              ${s.icon}
+              <span>${s.label}</span>
+              ${s.sub ? `<small style="opacity:0.75;font-size:8px;font-weight:700;">${s.sub}</small>` : ''}
+            </button>
+          `;
+        }
+
+        containerEl.innerHTML = `
+          <svg viewBox="0 0 300 300" aria-hidden="true">${svgPaths}</svg>
+          ${sliceLabelsHtml}
+          <button type="button" data-wheel-close="true" class="pizza-center" aria-label="Close radial menu">
+            <strong>${centerTitle}</strong>
+            <span>${centerSub}</span>
+          </button>
+        `;
+
+        containerEl.onclick = (e) => {
+          const closeBtn = e.target.closest('[data-wheel-close]');
+          if (closeBtn) {
+            closeAllWheels();
+            return;
+          }
+          const hit = e.target.closest('[data-slice-idx], [data-slice-btn]');
+          if (!hit) return;
+          const idx = Number(hit.dataset.sliceIdx ?? hit.dataset.sliceBtn);
+          const chosen = slices[idx];
+          if (chosen) onSelect(chosen);
+          closeAllWheels();
+        };
+      }
+
+      function openWeaponWheel() {
+        if (phase !== 'playing' || inVehicle) return;
+        emoteWheelOpen = false;
+        emoteWheelModal.classList.add('hidden');
+        weaponWheelOpen = true;
+        const slices = [
+          { id: 'slot1', label: axePower >= 2 ? 'Steel Axe' : 'Axe', sub: '1', active: activeSlot === 1, icon: WHEEL_ICONS.axe, run: () => selectWeaponSlot(1) },
+          { id: 'slot2', label: 'Rifle', sub: hasGuns ? `${rifleMag}` : 'Cabin', active: activeSlot === 2, disabled: !hasGuns, icon: WHEEL_ICONS.rifle, run: () => selectWeaponSlot(2) },
+          { id: 'slot3', label: 'Shotgun', sub: hasGuns ? `${sgMag}` : 'Cabin', active: activeSlot === 3, disabled: !hasGuns, icon: WHEEL_ICONS.shotgun, run: () => selectWeaponSlot(3) },
+          { id: 'slot4', label: 'Build', sub: 'House', active: activeSlot === 4, icon: WHEEL_ICONS.build, run: () => selectWeaponSlot(4) },
+          { id: 'torch', label: 'Torch', sub: hasFlashlight ? `${Math.ceil(torchBattery)}%` : 'Cabin', active: flashlightOn && torchBattery > 0, disabled: !hasFlashlight, icon: WHEEL_ICONS.torch, run: () => toggleFlashlight() },
+          { id: 'medkit', label: 'Medkit', sub: `${medkits}`, active: false, disabled: medkits <= 0 || hp >= 100, icon: WHEEL_ICONS.medkit, run: () => useMedkit() },
+        ];
+        renderPizzaWheel(weaponPizzaWheel, slices, 'GEAR', 'TAP SLICE', (s) => s.run());
+        weaponWheelModal.classList.remove('hidden');
+      }
+
+      function triggerEmote(id) {
+        emoteId = id || 'none';
+        emoteSeq++;
+        avatar.triggerEmote(emoteId);
+        if (emoteId !== 'none') showToast(`Emote: ${emoteId.charAt(0).toUpperCase() + emoteId.slice(1)}`);
+        sendPlayerUpdate(true);
+      }
+
+      function openEmoteWheel() {
+        if (phase !== 'playing' || inVehicle) return;
+        weaponWheelOpen = false;
+        weaponWheelModal.classList.add('hidden');
+        emoteWheelOpen = true;
+        const slices = [
+          { id: 'wave', label: 'Wave', sub: '', active: emoteId === 'wave', icon: WHEEL_ICONS.wave, run: () => triggerEmote('wave') },
+          { id: 'cheer', label: 'Cheer', sub: '', active: emoteId === 'cheer', icon: WHEEL_ICONS.cheer, run: () => triggerEmote('cheer') },
+          { id: 'dance', label: 'Dance', sub: '', active: emoteId === 'dance', icon: WHEEL_ICONS.dance, run: () => triggerEmote('dance') },
+          { id: 'salute', label: 'Salute', sub: '', active: emoteId === 'salute', icon: WHEEL_ICONS.salute, run: () => triggerEmote('salute') },
+          { id: 'none', label: 'Stop', sub: '', active: false, icon: WHEEL_ICONS.stop, run: () => triggerEmote('none') },
+        ];
+        renderPizzaWheel(emotePizzaWheel, slices, 'EMOTES', 'TAP SLICE', (s) => s.run());
+        emoteWheelModal.classList.remove('hidden');
+      }
+
+      function getWsUrl() {
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        return `${proto}//${window.location.host}/ws`;
+      }
+
+      function buildLocalNetState() {
+        return {
+          name: mpPlayerName,
+          x: Number(playerPos.x.toFixed(3)),
+          y: Number(playerPos.y.toFixed(3)),
+          z: Number(playerPos.z.toFixed(3)),
+          yaw: Number(yaw.toFixed(3)),
+          pitch: Number(pitch.toFixed(3)),
+          speed: Number(currentSpeed.toFixed(2)),
+          walkDist: Number(walkDist.toFixed(2)),
+          airborne: !onGround,
+          inVehicle,
+          vehicleX: Number(pickupTruck.group.position.x.toFixed(2)),
+          vehicleZ: Number(pickupTruck.group.position.z.toFixed(2)),
+          vehicleYaw: Number(pickupTruck.group.rotation.y.toFixed(3)),
+          activeSlot,
+          axeUpgraded: axePower >= 2,
+          hasGuns,
+          hasFlashlight,
+          flashlightOn: Boolean(flashlightOn && torchBattery > 0),
+          adsAmt: Number(adsAmt.toFixed(2)),
+          chopSeq,
+          fireSeq,
+          lastFireSlot,
+          emoteId,
+          emoteSeq,
+          hp,
+        };
+      }
+
+      function upsertRemotePlayer(p) {
+        if (!p || !p.id || p.id === mpSelfId) return;
+        let entry = remotePlayers.get(p.id);
+        if (!entry) {
+          const rAvatar = createPlayerAvatar(textures, {
+            shirtHex: typeof p.shirtHex === 'number' ? p.shirtHex : 0x3b82f6,
+            name: p.name || 'Friend',
+          });
+          rAvatar.group.position.set(p.x ?? -10, p.y ?? 14, p.z ?? 4);
+          scene.add(rAvatar.group);
+          entry = {
+            id: p.id,
+            avatar: rAvatar,
+            data: { ...p },
+            pos: new THREE.Vector3(p.x ?? -10, p.y ?? 14, p.z ?? 4),
+            targetPos: new THREE.Vector3(p.x ?? -10, p.y ?? 14, p.z ?? 4),
+            targetYaw: p.yaw ?? 0,
+            lastChopSeq: p.chopSeq || 0,
+            lastFireSeq: p.fireSeq || 0,
+            lastEmoteSeq: p.emoteSeq || 0,
+          };
+          remotePlayers.set(p.id, entry);
+        } else {
+          entry.data = { ...p };
+          entry.targetPos.set(p.x ?? entry.pos.x, p.y ?? entry.pos.y, p.z ?? entry.pos.z);
+          entry.targetYaw = p.yaw ?? entry.targetYaw;
+          if ((p.chopSeq || 0) > entry.lastChopSeq) {
+            entry.lastChopSeq = p.chopSeq;
+            entry.avatar.triggerChop();
+          }
+          if ((p.fireSeq || 0) > entry.lastFireSeq) {
+            entry.lastFireSeq = p.fireSeq;
+            entry.avatar.triggerFire();
+            const origin = new THREE.Vector3(p.x, (p.y ?? 14) + 1.48, p.z);
+            const shotDir = new THREE.Vector3(
+              -Math.sin(p.yaw || 0) * Math.cos(p.pitch || 0),
+              Math.sin(p.pitch || 0),
+              -Math.cos(p.yaw || 0) * Math.cos(p.pitch || 0)
+            ).normalize();
+            origin.addScaledVector(shotDir, 0.9);
+            ballistics.spawnTracer(origin, shotDir, 175);
+            if (Math.hypot(p.x - playerPos.x, p.z - playerPos.z) < 55) {
+              audio.playGunshot(p.lastFireSlot === 3);
+            }
+          }
+          if ((p.emoteSeq || 0) > entry.lastEmoteSeq) {
+            entry.lastEmoteSeq = p.emoteSeq;
+            entry.avatar.triggerEmote(p.emoteId);
+          }
+        }
+      }
+
+      function clearRemotePlayers() {
+        for (const r of remotePlayers.values()) {
+          scene.remove(r.avatar.group);
+        }
+        remotePlayers.clear();
+      }
+
+      function sendMpMsg(obj) {
+        if (mpWs && mpWs.readyState === WebSocket.OPEN) {
+          mpWs.send(JSON.stringify(obj));
+        }
+      }
+
+      function sendPlayerUpdate(force = false) {
+        if (mpDesiredMode !== 'online' || !mpConnected) return;
+        const now = performance.now();
+        if (!force && now - mpLastSendMs < 62) return;
+        mpLastSendMs = now;
+        sendMpMsg({ type: 'player:update', state: buildLocalNetState() });
+      }
+
+      function disconnectMultiplayer(silent = false) {
+        if (mpWs) {
+          try { mpWs.close(); } catch {}
+          mpWs = null;
+        }
+        mpConnected = false;
+        mpSelfId = null;
+        clearRemotePlayers();
+        if (!silent) showToast('Switched to Offline Solo mode');
+        updateHudDom();
+      }
+
+      function connectOnline(roomIdRaw, playerNameRaw) {
+        const cleanRoom = String(roomIdRaw || 'MEADOW-1').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16) || 'MEADOW-1';
+        const cleanName = String(playerNameRaw || 'Explorer').trim().slice(0, 16) || 'Explorer';
+        mpDesiredMode = 'online';
+        mpRoomId = cleanRoom;
+        mpPlayerName = cleanName;
+        if (roomCodeInput) roomCodeInput.value = cleanRoom;
+        if (pauseRoomInput) pauseRoomInput.value = cleanRoom;
+        if (playerNameInput) playerNameInput.value = cleanName;
+
+        if (mpWs) {
+          try { mpWs.close(); } catch {}
+          mpWs = null;
+        }
+        clearRemotePlayers();
+
+        try {
+          const ws = new WebSocket(getWsUrl());
+          mpWs = ws;
+          ws.onopen = () => {
+            mpConnected = true;
+            ws.send(JSON.stringify({
+              type: 'join',
+              roomId: mpRoomId,
+              name: mpPlayerName,
+              state: buildLocalNetState(),
+            }));
+            // Share any buildings already placed offline into the room
+            for (const bp of builder.getPiecesSummary()) {
+              ws.send(JSON.stringify({ type: 'build:place', piece: bp }));
+            }
+            updateHudDom();
+          };
+          ws.onmessage = (ev) => {
+            let msg;
+            try { msg = JSON.parse(String(ev.data)); } catch { return; }
+            if (msg.type === 'room:init') {
+              mpSelfId = msg.selfId;
+              mpRoomId = msg.roomId || mpRoomId;
+              if (Array.isArray(msg.players)) {
+                for (const p of msg.players) upsertRemotePlayer(p);
+              }
+              if (Array.isArray(msg.builtPieces)) {
+                for (const bp of msg.builtPieces) builder.addRemotePiece(bp);
+              }
+              if (Array.isArray(msg.felledTrees)) {
+                for (const ft of msg.felledTrees) chunks.hideTreeByKey(ft.treeKey);
+              }
+              if (msg.toggledDoors && typeof msg.toggledDoors === 'object') {
+                for (const [k, v] of Object.entries(msg.toggledDoors)) {
+                  if (k === 'cabin') cabin.setDoorOpen(v);
+                  else builder.setDoorState(k, v);
+                }
+              }
+              showToast(`Joined Online Room ${mpRoomId} (${remotePlayers.size + 1} players)`);
+              updateHudDom();
+            } else if (msg.type === 'player:joined' && msg.player) {
+              upsertRemotePlayer(msg.player);
+              showToast(`${msg.player.name || 'Friend'} joined Room ${mpRoomId}`);
+              updateHudDom();
+            } else if (msg.type === 'player:state' && msg.player) {
+              upsertRemotePlayer(msg.player);
+            } else if (msg.type === 'player:left') {
+              const r = remotePlayers.get(msg.id);
+              if (r) {
+                scene.remove(r.avatar.group);
+                remotePlayers.delete(msg.id);
+                showToast(`${r.data?.name || 'Player'} left room`);
+                updateHudDom();
+              }
+            } else if (msg.type === 'build:placed' && msg.piece) {
+              builder.addRemotePiece(msg.piece);
+              updateHudDom();
+            } else if (msg.type === 'door:toggled') {
+              if (msg.key === 'cabin') cabin.setDoorOpen(msg.open);
+              else builder.setDoorState(msg.key, msg.open);
+            } else if (msg.type === 'tree:felled' && msg.treeKey) {
+              chunks.hideTreeByKey(msg.treeKey);
+            }
+          };
+          ws.onclose = () => {
+            mpConnected = false;
+            updateHudDom();
+          };
+          ws.onerror = () => {
+            mpConnected = false;
+            updateHudDom();
+          };
+        } catch {
+          mpConnected = false;
+          updateHudDom();
+        }
+      }
+
+      function updateRemotePlayers(dt) {
+        const blend = 1 - Math.exp(-14 * dt);
+        for (const r of remotePlayers.values()) {
+          r.pos.lerp(r.targetPos, blend);
+          r.avatar.group.position.copy(r.pos);
+          // Smooth shortest-angle yaw interpolation
+          let diff = r.targetYaw - r.avatar.group.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          r.avatar.group.rotation.y += diff * blend;
+          r.avatar.setVisible(!r.data.inVehicle);
+          r.avatar.setWalkCycle(r.data.walkDist || 0, r.data.speed || 0, Boolean(r.data.airborne), r.data);
+        }
+      }
+
+      function syncMpModeButtons() {
+        const isOnline = mpDesiredMode === 'online';
+        modeOfflineBtn.classList.toggle('active', !isOnline);
+        modeOnlineBtn.classList.toggle('active', isOnline);
+        roomCodeInput.classList.toggle('hidden', !isOnline);
+        startBtnLabel.textContent = isOnline ? `Join Room ${roomCodeInput.value.trim() || 'MEADOW-1'}` : 'Explore Offline';
+      }
+
       function updateHudDom() {
         const zone = getCurrentZoneName();
         const posStr = `${Math.round(playerPos.x)}, ${Math.round(playerPos.z)}`;
-        const altStr = `${Math.round(playerPos.y)} m`;
         const clockStr = formatGameClock(dayPhase);
         const fuelPct = Math.round(pickupTruck.fuel);
 
         hudZoneEl.textContent = zone;
         hudClockEl.textContent = clockStr;
         hudWeatherEl.textContent = curWeather.label;
-        hudPosEl.textContent = `${posStr} m`;
-        hudAltEl.textContent = altStr;
-        hudSpdEl.textContent = `${Math.round(currentSpeed)} m/s`;
-        hudHpText.textContent = `${hp} / 100`;
+        hudHpText.textContent = String(hp);
         hudHpBar.style.width = `${clamp(hp, 0, 100)}%`;
-        hudHpBar.style.background = hp > 50 ? '#5ce03c' : hp > 25 ? '#f5b030' : '#ff3d47';
+        hudHpBar.style.background = hp > 50 ? '#4ade80' : hp > 25 ? '#f59e0b' : '#f87171';
 
+        const isOnline = mpDesiredMode === 'online';
+        const totalInRoom = remotePlayers.size + 1;
+        hudMpSep.classList.toggle('hidden', !isOnline);
+        hudMpCount.classList.toggle('hidden', !isOnline);
+        hudMpCount.textContent = mpConnected ? `${totalInRoom} Online · ${mpRoomId}` : 'Connecting...';
+        squadBtnLabel.textContent = isOnline ? (mpConnected ? `${mpRoomId} (${totalInRoom})` : mpRoomId) : 'Offline';
+        pauseMpStatus.textContent = isOnline ? (mpConnected ? `Online · ${mpRoomId} (${totalInRoom})` : `Connecting · ${mpRoomId}`) : 'Offline Solo';
+
+        // Dedicated Vehicle-Only Dashboard (hidden on foot!)
+        vehicleHudStrip.classList.toggle('hidden', !(inVehicle && phase === 'playing'));
+        vehSpeedVal.textContent = `${Math.round(currentSpeed)} m/s`;
         hudFuelText.textContent = `${fuelPct}%`;
         hudFuelBar.style.width = `${clamp(fuelPct, 0, 100)}%`;
-        hudFuelBar.style.background = fuelPct > 35 ? '#f59e0b' : '#ff3d47';
+        hudFuelBar.style.background = fuelPct > 35 ? '#f59e0b' : '#f87171';
 
-        hudWoodEl.textContent = String(inv.wood);
-        hudStoneEl.textContent = String(inv.stone);
-        hudScrapEl.textContent = String(inv.scrap);
-        hudCansEl.textContent = String(fuelCans);
-
-        camBtnLabel.textContent = cameraMode === '1st' ? '1st Person' : '3rd Person';
-        fpsLabel.textContent = `${fpsCap} FPS`;
-
-        const muted = audio.isMuted();
-        muteIconOn.classList.toggle('hidden', muted);
-        muteIconOff.classList.toggle('hidden', !muted);
-        muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
-
-        const ic = getInteractionContext();
-        const showWrap = Boolean(ic.fAction || ic.eAction);
-        doorPromptWrap.classList.toggle('hidden', !showWrap);
-        doorBtn.classList.toggle('hidden', !ic.fAction);
-        if (ic.fAction) doorLabel.textContent = ic.fText;
-        driveBtn.classList.toggle('hidden', !ic.eAction);
-        if (ic.eAction) driveLabel.textContent = ic.eText;
-
-        slot1Btn.classList.toggle('active', activeSlot === 1);
-        slot1Label.textContent = axePower >= 2 ? 'Steel Axe' : 'Axe';
-        slot2Btn.classList.toggle('active', activeSlot === 2);
-        slot2Btn.classList.toggle('locked', !hasGuns);
-        slot3Btn.classList.toggle('active', activeSlot === 3);
-        slot3Btn.classList.toggle('locked', !hasGuns);
-        slot4Btn.classList.toggle('active', activeSlot === 4);
-        medkitLabel.textContent = String(medkits);
-        lightsBtn.classList.toggle('hidden', !inVehicle);
+        weaponDock.classList.toggle('hidden', inVehicle);
         lightsBtn.classList.toggle('active', pickupTruck.headlightsOn);
-        lightsLabel.textContent = pickupTruck.headlightsOn ? 'Lights On' : 'Lights';
+        lightsLabel.textContent = pickupTruck.headlightsOn ? 'Lights ON' : 'Lights [L]';
+
+        const slotMeta = {
+          1: { lbl: axePower >= 2 ? 'STEEL AXE' : 'AXE', icon: WHEEL_ICONS.axe },
+          2: { lbl: 'RIFLE', icon: WHEEL_ICONS.rifle },
+          3: { lbl: 'SHOTGUN', icon: WHEEL_ICONS.shotgun },
+          4: { lbl: 'BUILD', icon: WHEEL_ICONS.build },
+        }[activeSlot] || { lbl: 'AXE', icon: WHEEL_ICONS.axe };
+        weaponWheelLabel.textContent = slotMeta.lbl;
+        weaponWheelIcon.innerHTML = slotMeta.icon;
 
         const isBuildMode = activeSlot === 4 && !inVehicle && phase === 'playing';
         const isGunMode = (activeSlot === 2 || activeSlot === 3) && hasGuns && !inVehicle && phase === 'playing';
@@ -9271,6 +10189,7 @@
         }
         attackBtnLabel.textContent = activeSlot === 1 ? 'CHOP' : activeSlot === 4 ? 'BUILD' : 'FIRE';
         attackBtn.classList.toggle('hidden', inVehicle);
+        emoteBtn.classList.toggle('hidden', inVehicle);
         crosshairEl.classList.toggle('hidden', inVehicle);
 
         pauseZoneEl.textContent = zone;
@@ -9310,6 +10229,9 @@
         document.body.dataset.flashlightOn = String(flashlightOn && torchBattery > 0);
         document.body.dataset.torchBattery = torchBattery.toFixed(1);
         document.body.dataset.foliageWind = foliageWind.toFixed(3);
+        document.body.dataset.mpMode = mpDesiredMode;
+        document.body.dataset.mpRoom = mpDesiredMode === 'online' ? mpRoomId : 'offline';
+        document.body.dataset.mpPlayers = String(mpDesiredMode === 'online' ? totalInRoom : 1);
       }
 
       function setPhase(next) {
@@ -9317,6 +10239,7 @@
         phase = next;
         document.body.dataset.state = next;
         keys.clear();
+        closeAllWheels();
         isFireHeld = false;
         isMouseHoldFiring = false;
         isAdsHeld = false;
@@ -9333,7 +10256,14 @@
 
       function startPlay(fromGesture = false) {
         if (fromGesture) audio.unlock();
+        mpPlayerName = (playerNameInput?.value || 'Explorer').trim().slice(0, 16) || 'Explorer';
+        mpRoomId = (roomCodeInput?.value || 'MEADOW-1').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16) || 'MEADOW-1';
         setPhase('playing');
+        if (mpDesiredMode === 'online') {
+          connectOnline(mpRoomId, mpPlayerName);
+        } else {
+          disconnectMultiplayer(true);
+        }
         syncCameraAndRender();
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       }
@@ -9471,6 +10401,8 @@
 
         if (activeSlot === 1) {
           attackCooldown = 0.42;
+          chopSeq++;
+          avatar.triggerChop();
           viewmodel.triggerChop();
           const treeRes = treeFelling.hitTree(playerPos.x, playerPos.z, _fwd.x, _fwd.z, axePower);
           const rockRes = !treeRes.hit ? treeFelling.hitRock(playerPos.x, playerPos.z, _fwd.x, _fwd.z, axePower) : { hit: false, mined: false };
@@ -9493,6 +10425,9 @@
             inv.resin += 1;
             audio.playTreeFall();
             showToast('Tree Felled! +4 Wood · +2 Sticks · +1 Resin');
+            if (treeRes.treeKey) {
+              sendMpMsg({ type: 'tree:fell', treeKey: treeRes.treeKey, wx: treeRes.wx, wz: treeRes.wz });
+            }
           }
           if (rockRes.mined) {
             inv.stone += 3;
@@ -9521,6 +10456,9 @@
             return;
           }
           rifleMag--;
+          fireSeq++;
+          lastFireSlot = 2;
+          avatar.triggerFire();
           attackCooldown = 0.105;
           const isAiming = adsAmt > 0.45;
           viewmodel.triggerRecoil(isAiming ? 0.65 : 1.0, false);
@@ -9557,6 +10495,9 @@
             return;
           }
           sgMag--;
+          fireSeq++;
+          lastFireSlot = 3;
+          avatar.triggerFire();
           attackCooldown = 0.64;
           const isAiming = adsAmt > 0.45;
           viewmodel.triggerRecoil(isAiming ? 1.35 : 1.85, true);
@@ -9606,11 +10547,17 @@
           inv.wood -= cost.wood;
           inv.stone -= cost.stone;
           inv.scrap -= cost.scrap;
-          builder.place(playerPos, yaw);
+          const placed = builder.place(playerPos, yaw);
+          chopSeq++;
+          avatar.triggerChop();
           viewmodel.triggerChop();
           audio.playBuildPlace();
           showToast(`Built ${cost.label}!`);
+          if (placed && placed.piece) {
+            sendMpMsg({ type: 'build:place', piece: placed.piece });
+          }
         }
+        sendPlayerUpdate(true);
         updateHudDom();
       }
 
@@ -9726,6 +10673,7 @@
         } else if (ic.fAction === 'refuelTruck') {
           tryRefuelTruck();
         } else if (ic.fAction === 'craft') {
+          craftReturnPhase = 'playing';
           setPhase('crafting');
           return;
         } else if (ic.fAction === 'truckDoor' && ic.truckDoor) {
@@ -9734,10 +10682,13 @@
         } else if (ic.fAction === 'builtDoor' && ic.builtDoor) {
           const open = builder.toggleDoor(ic.builtDoor);
           audio.playDoor(open);
+          if (ic.builtDoor.key) sendMpMsg({ type: 'door:toggle', key: ic.builtDoor.key, open });
         } else if (ic.fAction === 'cabinDoor') {
           const open = cabin.toggleDoor();
           audio.playDoor(open);
+          sendMpMsg({ type: 'door:toggle', key: 'cabin', open });
         }
+        sendPlayerUpdate(true);
         updateHudDom();
       }
 
@@ -9758,6 +10709,7 @@
             pitch = -0.04;
             isAdsHeld = false;
             isAdsToggled = false;
+            closeAllWheels();
             avatar.setVisible(false);
             if (curNightAmt > 0.35 && !pickupTruck.headlightsOn && pickupTruck.fuel > 0) pickupTruck.setHeadlights(true);
             audio.playDoor(false);
@@ -9768,40 +10720,58 @@
             );
           }
         }
+        sendPlayerUpdate(true);
         updateHudDom();
       }
 
       function resolvePlayerPosition(nx, nz, rad = 0.45) {
-        let px = nx;
-        let pz = nz;
+        const startX = playerPos.x;
+        const startZ = playerPos.z;
+        const dx = nx - startX;
+        const dz = nz - startZ;
+        const stepDist = Math.hypot(dx, dz);
+        const steps = Math.max(1, Math.ceil(stepDist / 0.18));
+        const stepX = dx / steps;
+        const stepZ = dz / steps;
+
+        let px = startX;
+        let pz = startZ;
         const cx = CABIN_CONFIG.x;
         const cz = CABIN_CONFIG.z;
-        const nearbyTreesAndRocks = chunks.getNearbySolidCircles(px, pz, _nearbyCircles);
+        const nearbyTreesAndRocks = chunks.getNearbySolidCircles(nx, nz, _nearbyCircles);
+        const buildCols = builder.colliders;
 
-        for (let pass = 0; pass < 2; pass++) {
-          for (const c of cabin.colliders) {
-            const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
-            px = res.x; pz = res.z;
-          }
-          if (!cabin.isDoorOpen) {
-            const res = resolveBoxObstacle(px, pz, rad, cx - 1.15, cx + 1.15, cz + 4.45, cz + 5.25);
-            px = res.x; pz = res.z;
-          }
-          for (const c of campAndBridge.colliders) {
-            const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
-            px = res.x; pz = res.z;
-          }
-          for (const c of builder.colliders) {
-            const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
-            px = res.x; pz = res.z;
-          }
-          for (const c of vignette.colliders) {
-            const res = resolveCircleObstacle(px, pz, rad, c.x, c.z, c.r);
-            px = res.x; pz = res.z;
-          }
-          for (const c of nearbyTreesAndRocks) {
-            const res = resolveCircleObstacle(px, pz, rad, c.x, c.z, c.r);
-            px = res.x; pz = res.z;
+        for (let s = 0; s < steps; s++) {
+          px += stepX;
+          pz += stepZ;
+          for (let pass = 0; pass < 2; pass++) {
+            for (const c of cabin.colliders) {
+              const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
+              px = res.x; pz = res.z;
+            }
+            if (!cabin.isDoorOpen) {
+              const res = resolveBoxObstacle(px, pz, rad, cx - 1.15, cx + 1.15, cz + 4.45, cz + 5.25);
+              px = res.x; pz = res.z;
+            }
+            for (const c of campAndBridge.colliders) {
+              const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
+              px = res.x; pz = res.z;
+            }
+            for (const c of buildCols) {
+              if (typeof c.minY === 'number' && typeof c.maxY === 'number') {
+                if (playerPos.y + 1.65 <= c.minY || playerPos.y >= c.maxY - 0.1) continue;
+              }
+              const res = resolveBoxObstacle(px, pz, rad, c.minX, c.maxX, c.minZ, c.maxZ);
+              px = res.x; pz = res.z;
+            }
+            for (const c of vignette.colliders) {
+              const res = resolveCircleObstacle(px, pz, rad, c.x, c.z, c.r);
+              px = res.x; pz = res.z;
+            }
+            for (const c of nearbyTreesAndRocks) {
+              const res = resolveCircleObstacle(px, pz, rad, c.x, c.z, c.r);
+              px = res.x; pz = res.z;
+            }
           }
         }
         propsSys.pushByActor(px, pz, rad, 1.0);
@@ -9986,7 +10956,15 @@
 
         avatar.group.position.copy(playerPos);
         avatar.group.rotation.y = yaw;
-        avatar.setWalkCycle(walkDist, currentSpeed, !onGround);
+        avatar.setWalkCycle(walkDist, currentSpeed, !onGround, {
+          activeSlot,
+          axeUpgraded: axePower >= 2,
+          hasGuns,
+          hasFlashlight,
+          flashlightOn: Boolean(flashlightOn && torchBattery > 0),
+          adsAmt,
+          pitch,
+        });
 
         _camTarget.set(playerPos.x, playerPos.y + 1.72, playerPos.z);
         if (cameraMode === '1st') {
@@ -10184,6 +11162,8 @@
             }
           }
           updatePlayer(dt);
+          updateRemotePlayers(dt);
+          sendPlayerUpdate(false);
 
           const holdReady = isFireHeld || (isMouseHoldFiring && !pointerMovedDuringHold && now - mouseDownTime > 90);
           if (holdReady && activeSlot === 2 && hasGuns && !inVehicle && attackCooldown <= 0) {
@@ -10307,12 +11287,14 @@
         }
         if (e.code === 'Escape' || e.code === 'KeyP') {
           e.preventDefault();
-          if (phase === 'crafting' || phase === 'backpack') setPhase('playing');
-          else setPhase(phase === 'playing' ? 'paused' : 'playing');
+          if (weaponWheelOpen || emoteWheelOpen) { closeAllWheels(); return; }
+          if (phase === 'crafting') { setPhase(craftReturnPhase); return; }
+          if (phase === 'backpack') { setPhase('playing'); return; }
+          setPhase(phase === 'playing' ? 'paused' : 'playing');
           return;
         }
         if (phase === 'crafting' && e.code === 'KeyC') {
-          setPhase('playing');
+          setPhase(craftReturnPhase);
           return;
         }
         if (phase === 'backpack' && e.code === 'KeyB') {
@@ -10321,6 +11303,12 @@
         }
         if (phase !== 'playing') return;
         if (!e.repeat) {
+          if (e.code === 'Tab') {
+            e.preventDefault();
+            if (weaponWheelOpen) closeAllWheels();
+            else openWeaponWheel();
+            return;
+          }
           if (e.code === 'KeyF') tryToggleDoor();
           else if (e.code === 'KeyE') tryToggleVehicle();
           else if (e.code === 'KeyB') { setPhase('backpack'); return; }
@@ -10340,6 +11328,7 @@
               toggleFlashlight();
             }
           } else if (e.code === 'KeyC' && Math.hypot(playerPos.x - craftTablePos.x, playerPos.z - craftTablePos.z) < 5.2) {
+            craftReturnPhase = 'playing';
             setPhase('crafting');
             return;
           } else if (e.code === 'Digit1') selectWeaponSlot(1);
@@ -10473,7 +11462,21 @@
         webglFallback.classList.remove('hidden');
       });
 
+      modeOfflineBtn.addEventListener('click', () => {
+        mpDesiredMode = 'offline';
+        syncMpModeButtons();
+      });
+      modeOnlineBtn.addEventListener('click', () => {
+        mpDesiredMode = 'online';
+        syncMpModeButtons();
+      });
+      roomCodeInput.addEventListener('input', syncMpModeButtons);
+
       document.getElementById('startBtn').addEventListener('click', () => startPlay(true));
+      squadBtn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        setPhase('paused');
+      });
       document.getElementById('camBtn').addEventListener('click', (e) => { e.currentTarget.blur(); toggleCameraMode(); });
       document.getElementById('bagBtn').addEventListener('click', (e) => { e.currentTarget.blur(); setPhase(phase === 'backpack' ? 'playing' : 'backpack'); });
       document.getElementById('fpsBtn').addEventListener('click', (e) => {
@@ -10492,11 +11495,24 @@
       document.getElementById('pauseBtn').addEventListener('click', (e) => { e.currentTarget.blur(); setPhase('paused'); });
       doorBtn.addEventListener('click', (e) => { e.currentTarget.blur(); tryToggleDoor(); });
       driveBtn.addEventListener('click', (e) => { e.currentTarget.blur(); tryToggleVehicle(); });
-      slot1Btn.addEventListener('click', (e) => { e.currentTarget.blur(); selectWeaponSlot(1); });
-      slot2Btn.addEventListener('click', (e) => { e.currentTarget.blur(); selectWeaponSlot(2); });
-      slot3Btn.addEventListener('click', (e) => { e.currentTarget.blur(); selectWeaponSlot(3); });
-      slot4Btn.addEventListener('click', (e) => { e.currentTarget.blur(); selectWeaponSlot(4); });
-      document.getElementById('medkitBtn').addEventListener('click', (e) => { e.currentTarget.blur(); useMedkit(); });
+
+      weaponWheelBtn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        if (weaponWheelOpen) closeAllWheels();
+        else openWeaponWheel();
+      });
+      weaponWheelModal.addEventListener('click', (e) => {
+        if (e.target === weaponWheelModal) closeAllWheels();
+      });
+      emoteBtn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        if (emoteWheelOpen) closeAllWheels();
+        else openEmoteWheel();
+      });
+      emoteWheelModal.addEventListener('click', (e) => {
+        if (e.target === emoteWheelModal) closeAllWheels();
+      });
+
       lightsBtn.addEventListener('click', (e) => {
         e.currentTarget.blur();
         const on = pickupTruck.toggleHeadlights();
@@ -10551,6 +11567,10 @@
         toggleFlashlight();
       });
 
+      bagCraftBtn.addEventListener('click', () => {
+        craftReturnPhase = 'backpack';
+        setPhase('crafting');
+      });
       bagHealBtn.addEventListener('click', () => { useMedkit(); renderBackpackModal(); });
       if (bagBatteryBtn) bagBatteryBtn.addEventListener('click', () => { loadFreshBattery(); renderBackpackModal(); });
       bagRefuelBtn.addEventListener('click', () => { tryRefuelTruck(); renderBackpackModal(); });
@@ -10575,14 +11595,27 @@
       craftSelectedBtn.addEventListener('click', () => {
         craftRecipeById(selectedRecipeId);
       });
-      document.getElementById('closeCraftBtn').addEventListener('click', () => setPhase('playing'));
+      document.getElementById('closeCraftBtn').addEventListener('click', () => setPhase(craftReturnPhase));
+
+      pauseJoinBtn.addEventListener('click', () => {
+        connectOnline(pauseRoomInput.value || mpRoomId, playerNameInput?.value || mpPlayerName);
+      });
+      pauseOfflineBtn.addEventListener('click', () => {
+        mpDesiredMode = 'offline';
+        disconnectMultiplayer(false);
+      });
 
       document.getElementById('resumeBtn').addEventListener('click', () => setPhase('playing'));
       document.getElementById('timeAutoBtn').addEventListener('click', () => setTimeMode('auto'));
       document.getElementById('timeDayBtn').addEventListener('click', () => setTimeMode('day'));
       document.getElementById('timeSunsetBtn').addEventListener('click', () => setTimeMode('sunset'));
       document.getElementById('timeNightBtn').addEventListener('click', () => setTimeMode('night'));
-      document.getElementById('backTitleBtn').addEventListener('click', () => setPhase('title'));
+      document.getElementById('backTitleBtn').addEventListener('click', () => {
+        disconnectMultiplayer(true);
+        mpDesiredMode = 'offline';
+        syncMpModeButtons();
+        setPhase('title');
+      });
 
       // Internal testability bridge (no visible telemetry)
       window.__survivalDebug = {
@@ -10597,6 +11630,12 @@
           updateHudDom();
         },
         setTimeMode,
+        setCameraMode: (m) => {
+          cameraMode = m === '3rd' ? '3rd' : '1st';
+          avatar.setVisible(cameraMode === '3rd' && !inVehicle);
+          syncCameraAndRender();
+          updateHudDom();
+        },
         igniteNear: () => {
           const t = chunks.findAnyTreeNear(playerPos.x, playerPos.z, 26);
           if (t) {
@@ -10614,6 +11653,7 @@
           cabin.collectGuns();
           hasGuns = true;
           activeSlot = 2;
+          sendPlayerUpdate(true);
           updateHudDom();
         },
         collectFlashlight: (turnOn = true) => {
@@ -10622,24 +11662,51 @@
           spareBatteries = Math.max(spareBatteries, 2);
           torchBattery = 100;
           flashlightOn = Boolean(turnOn);
+          sendPlayerUpdate(true);
           syncCameraAndRender();
           updateHudDom();
         },
         setTorchBattery: (pct) => {
           torchBattery = Math.max(0, Math.min(100, pct));
           if (torchBattery <= 0) flashlightOn = false;
+          sendPlayerUpdate(true);
           syncCameraAndRender();
           updateHudDom();
         },
         toggleFlashlight,
+        openWeaponWheel,
+        openEmoteWheel,
+        triggerEmote,
+        joinRoom: (room, name) => {
+          connectOnline(room, name);
+          updateHudDom();
+        },
+        setOffline: () => {
+          mpDesiredMode = 'offline';
+          disconnectMultiplayer(true);
+        },
+        getRemotePlayerCount: () => remotePlayers.size,
+        getRemotePlayersSummary: () => Array.from(remotePlayers.values()).map((r) => ({ id: r.id, name: r.data?.name, slot: r.data?.activeSlot, flash: r.data?.flashlightOn, emote: r.data?.emoteId, pos: r.pos })),
+        placeBuildPiece: (kind, rotSteps = 0) => {
+          selectWeaponSlot(4);
+          builder.setKind(kind);
+          for (let i = 0; i < rotSteps; i++) builder.rotate();
+          const placed = builder.place(playerPos, yaw);
+          if (placed?.piece) sendMpMsg({ type: 'build:place', piece: placed.piece });
+          syncCameraAndRender();
+          updateHudDom();
+          return placed?.piece || null;
+        },
         teleportTo: (x, z, lookYaw = null) => {
           playerPos.set(x, getFloorHeight(x, z), z);
           if (typeof lookYaw === 'number') yaw = lookYaw;
           chunks.update(x, z, true);
+          sendPlayerUpdate(true);
           syncCameraAndRender();
           updateHudDom();
         },
         getPlayerPos: () => ({ x: playerPos.x, y: playerPos.y, z: playerPos.z, yaw }),
+        getVehiclePos: () => ({ x: pickupTruck.group.position.x, y: pickupTruck.group.position.y, z: pickupTruck.group.position.z }),
         getFireCount: () => fireSys.count,
       };
 
@@ -10647,12 +11714,25 @@
       const params = new URLSearchParams(window.location.search);
       const paramWeather = params.get('weather');
       const paramEclipse = params.get('eclipse');
+      const paramRoom = params.get('room');
+      const paramName = params.get('name');
       if (paramWeather) weatherSys.setForcedWeather(paramWeather);
       if (paramEclipse) weatherSys.setForcedEclipse(paramEclipse);
+      if (paramName && playerNameInput) {
+        playerNameInput.value = paramName.slice(0, 16);
+        mpPlayerName = playerNameInput.value;
+      }
+      if (paramRoom) {
+        mpDesiredMode = 'online';
+        mpRoomId = paramRoom.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16) || 'MEADOW-1';
+        if (roomCodeInput) roomCodeInput.value = mpRoomId;
+        if (pauseRoomInput) pauseRoomInput.value = mpRoomId;
+      }
+      syncMpModeButtons();
 
       const autostart = params.get('autostart') === '1';
       if (autostart) {
-        setPhase('playing');
+        startPlay(false);
       } else {
         updateHudDom();
       }
